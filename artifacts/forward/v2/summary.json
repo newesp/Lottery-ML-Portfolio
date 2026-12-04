@@ -1,6 +1,6 @@
 {
   "comparisons": [],
-  "data_through": "2026-11-30",
+  "data_through": "2026-12-03",
   "entries": [
     {
       "actual": {
@@ -286,7 +286,19 @@
       "version": "rolling-v2"
     },
     {
-      "actual": null,
+      "actual": {
+        "area1": [
+          5,
+          10,
+          23,
+          29,
+          37,
+          38
+        ],
+        "area2": 6,
+        "draw_date": "2026-12-03",
+        "draw_id": "2026-12-03"
+      },
       "areas": {
         "area1": {
           "picks": {
@@ -549,35 +561,306 @@
       "kind": "forward",
       "protocol_sha256": "b394e912e4343e71b82e51c2cf2836419000f052e4faf93d4d054d975892994f",
       "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa",
-      "status": "pending",
+      "status": "resolved",
       "target": "2026-12-03",
       "train_count": 834,
       "train_first": "2018-12-03",
       "train_last": "2026-11-30",
       "version": "rolling-v2"
+    },
+    {
+      "actual": null,
+      "areas": {
+        "area1": {
+          "picks": {
+            "historical_frequency": [
+              3,
+              14,
+              17,
+              21,
+              29,
+              31
+            ],
+            "mixed": [
+              17,
+              21,
+              25,
+              27,
+              29,
+              38
+            ],
+            "model": [
+              4,
+              13,
+              21,
+              25,
+              26,
+              27
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.15696019381462248,
+              0.19164017660078483,
+              0.15567964549847194,
+              0.2047048017646166,
+              0.11477415441095934,
+              0.1292073786262377,
+              0.11678270909464764,
+              0.1539675265029044,
+              0.17654051145694263,
+              0.18913435836741496,
+              0.1202201392372261,
+              0.1683020239950133,
+              0.19755758735067702,
+              0.16205281191033666,
+              0.1184741259409813,
+              0.19388934212423786,
+              0.17289710695430052,
+              0.14519760925219735,
+              0.1573567851477776,
+              0.1501035527515253,
+              0.22913351518461347,
+              0.13835497997075522,
+              0.10165145982789837,
+              0.14956018423776293,
+              0.20083367332772503,
+              0.20244083169266663,
+              0.20989703265793577,
+              0.10866897790147018,
+              0.18494426702618166,
+              0.16354953490125182,
+              0.16239216326189423,
+              0.10706975035487189,
+              0.14599586272169823,
+              0.14030575253483227,
+              0.1304779617171322,
+              0.10051672118659473,
+              0.1696768812476936,
+              0.17908790944514694
+            ],
+            "raw": [
+              0.1685042851810565,
+              0.20318426796721886,
+              0.16722373686490596,
+              0.21624889313105064,
+              0.12631824577739337,
+              0.14075146999267174,
+              0.12832680046108166,
+              0.16551161786933843,
+              0.18808460282337666,
+              0.200678449733849,
+              0.13176423060366013,
+              0.17984611536144732,
+              0.20910167871711105,
+              0.1735969032767707,
+              0.13001821730741533,
+              0.2054334334906719,
+              0.18444119832073455,
+              0.15674170061863138,
+              0.16890087651421162,
+              0.16164764411795932,
+              0.2406776065510475,
+              0.14989907133718924,
+              0.1131955511943324,
+              0.16110427560419696,
+              0.21237776469415906,
+              0.21398492305910066,
+              0.2214411240243698,
+              0.1202130692679042,
+              0.1964883583926157,
+              0.17509362626768585,
+              0.17393625462832826,
+              0.11861384172130592,
+              0.15753995408813226,
+              0.1518498439012663,
+              0.14202205308356622,
+              0.11206081255302876,
+              0.18122097261412762,
+              0.19063200081158096
+            ]
+          }
+        },
+        "area2": {
+          "picks": {
+            "historical_frequency": [
+              2
+            ],
+            "mixed": [
+              4
+            ],
+            "model": [
+              8
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.07681039339711736,
+              0.14643259055887117,
+              0.05516307164107842,
+              0.16033850135980962,
+              0.1474284923572667,
+              0.14048994812853985,
+              0.0713957216077461,
+              0.20194128094957106
+            ],
+            "raw": [
+              0.087444311758276,
+              0.1570665089200298,
+              0.06579699000223706,
+              0.17097241972096824,
+              0.15806241071842533,
+              0.15112386648969847,
+              0.08202963996890474,
+              0.21257519931072968
+            ]
+          }
+        }
+      },
+      "code_sha256": "a09bb9f01e31b882c01748fcb350a56c1f4cc0de334b639a56bb9f85b9cf7d0c",
+      "cutoff_draw_id": "2026-12-03",
+      "definition": {
+        "features": {
+          "ewm_halflives": [
+            5,
+            10,
+            20,
+            50
+          ],
+          "feature_sets": {
+            "frequency": [
+              "frequency"
+            ],
+            "frequency_gap": [
+              "frequency",
+              "gap"
+            ],
+            "full": [
+              "frequency",
+              "gap",
+              "context",
+              "cooccurrence"
+            ],
+            "temporal_context": [
+              "frequency",
+              "context"
+            ]
+          },
+          "rolling_windows": [
+            3,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200
+          ],
+          "schema_version": "1.0.0",
+          "version": "v1"
+        },
+        "protocol": {
+          "features": "configs/features/v1.json",
+          "projection": "capped-simplex",
+          "protocol_id": "rolling-v2",
+          "rank_weights": [
+            0.5,
+            0.5
+          ],
+          "report_years": 1,
+          "selection": "configs/experiments/selection-v1.json",
+          "training_years": 8
+        },
+        "selection": {
+          "areas": {
+            "area1": {
+              "config_id": "rf-leaf10",
+              "feature_set": "frequency_gap",
+              "model": "random_forest",
+              "parameters": {
+                "config_id": "rf-leaf10",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 10,
+                "n_estimators": 100
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            },
+            "area2": {
+              "config_id": "rf-leaf10",
+              "feature_set": "full",
+              "model": "random_forest",
+              "parameters": {
+                "config_id": "rf-leaf10",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 10,
+                "n_estimators": 100
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            }
+          },
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 2026,
+          "development_artifact": "artifacts/experiments/development-v1.json",
+          "development_artifact_sha256": "aabbe6361a8327f3cbe4564a8dd4f9bde59b88b0721f2bbe2ed35e1575aa448e",
+          "holdout_start": "2024-01-01",
+          "schema_version": "1.0.0",
+          "selection_id": "selection-v1",
+          "selection_metric": "mean_cv_average_hits"
+        }
+      },
+      "environment": {
+        "lightgbm": "4.7.0",
+        "numpy": "2.5.5",
+        "pandas": "2.3.3",
+        "python": "3.12.16",
+        "scikit-learn": "1.9.1"
+      },
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "generated_at": "2026-12-04T21:36:11.040252+08:00",
+      "git_commit": "26edb3e924e28e9b86fce13cb7e5aa894713fe7e",
+      "input_data_changed": false,
+      "input_sha256": "773cfedfd06946f235ac56699b29a6aca3757a63f8a54d44843217e1f65f4467",
+      "kind": "forward",
+      "protocol_sha256": "b394e912e4343e71b82e51c2cf2836419000f052e4faf93d4d054d975892994f",
+      "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa",
+      "status": "pending",
+      "target": "2026-12-07",
+      "train_count": 833,
+      "train_first": "2018-12-10",
+      "train_last": "2026-12-03",
+      "version": "rolling-v2"
     }
   ],
   "kind": "forward",
   "last_publication": {
-    "generated_at": "2026-12-02T01:29:57.874424+08:00",
+    "generated_at": "2026-12-04T21:36:11.042755+08:00",
     "methods": {
       "area1": "forward-v1/model",
       "area2": "forward-v1/model"
     },
     "picks": {
       "area1": [
-        5,
-        9,
         10,
-        23,
-        33,
+        11,
+        16,
+        21,
+        26,
         37
       ],
       "area2": [
-        2
+        8
       ]
     },
-    "target": "2026-12-03"
+    "target": "2026-12-07"
   },
   "missed": [
     {
