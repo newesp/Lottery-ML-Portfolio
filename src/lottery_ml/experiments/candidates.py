@@ -488,8 +488,7 @@ def evaluate_candidate(
     version: str,
     as_of: date,
     *,
-    screening_years: int = 1,
-    recent_years: int = 1,
+    eval_years: int = 1,
     limit: int | None = None,
     num_trials: int | None = None,
     record_trial: bool = False,
@@ -497,8 +496,8 @@ def evaluate_candidate(
     max_draw_seconds: float = 45.0,
 ) -> Record:
     """Evaluate a candidate protocol across chronological screening and recent splits."""
-    if screening_years < 1 or recent_years < 1:
-        raise ValueError("screening_years and recent_years must be >= 1")
+    if eval_years < 1:
+        raise ValueError("eval_years must be >= 1")
     if limit is not None and limit <= 0:
         raise ValueError("limit must be positive")
     if num_trials is not None and num_trials < 1:
@@ -507,8 +506,7 @@ def evaluate_candidate(
     base_v2 = RollingProtocol(root, "rolling-v2")
     candidate = CandidateProtocol(root, version)
     history = [d for d in draws if d.draw_date <= as_of]
-    eval_start = years_before(as_of, screening_years + recent_years)
-    recent_start = years_before(as_of, recent_years)
+    eval_start = years_before(as_of, eval_years)
     targets = [i for i, d in enumerate(history) if eval_start <= d.draw_date]
     selected = targets[-limit:] if limit else targets
 
@@ -605,7 +603,7 @@ def evaluate_candidate(
                 window_misses.append((i, proto_version, training, actual.draw_date, cache_path))
 
     if len(window_misses) >= 2:
-        workers = min(4, os.cpu_count() or 1, len(window_misses))
+        workers = min(2, os.cpu_count() or 1, len(window_misses))
         with ProcessPoolExecutor(max_workers=workers) as executor:
             futures = [
                 (
@@ -659,13 +657,12 @@ def evaluate_candidate(
         uncached_durations.append(time.perf_counter() - t0)
     mean_draw_seconds = float(mean(uncached_durations)) if uncached_durations else 0.0
 
-    recent_iso = recent_start.isoformat()
-    screening_rows = [r for r in rows if r["actual"]["draw_date"] < recent_iso]
-    recent_rows = [r for r in rows if r["actual"]["draw_date"] >= recent_iso]
-    if not screening_rows and min_split_draws < 20 and len(rows) >= 2:
-        midpoint = len(rows) // 2
-        screening_rows = rows[:midpoint]
-        recent_rows = rows[midpoint:]
+    midpoint = len(rows) // 2
+    screening_rows = rows[:midpoint]
+    recent_rows = rows[midpoint:]
+    recent_iso = (
+        recent_rows[0]["actual"]["draw_date"] if recent_rows else as_of.isoformat()
+    )
 
     trials_path = root / "artifacts/research/trials.jsonl"
     existing_trials = _count_existing_trials(trials_path)

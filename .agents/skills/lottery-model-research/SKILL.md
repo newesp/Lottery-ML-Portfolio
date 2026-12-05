@@ -41,7 +41,7 @@ python -m lottery_ml.cli experiments evaluate-candidate --protocol rolling-<slug
 
 該指令會自動：
 
-- 在前 1 年 `screening` 期選取表現最佳的選號與機率方法，再在最近 1 年 `recent` 期驗證跨時段穩定性。
+- 取近 1 年滾動視窗（`eval_years=1`，約 105 期）按時間中位切分，前半 `screening`（約 52 期）挑選表現最佳的選號與機率方法，後半 `recent`（約 53 期）驗證跨時段穩定性。
 - 依 `artifacts/research/trials.jsonl` 累積實驗總數做 Bonferroni 多重檢定修正。
 - 實測單期預測耗時，檢查是否符合 `<= 45s/draw` 上限。
 - 將本次實驗結果追加寫入 `artifacts/research/trials.jsonl`。

@@ -98,8 +98,7 @@ def build_parser() -> argparse.ArgumentParser:
     eval_cand.add_argument("--root", type=Path, default=Path.cwd())
     eval_cand.add_argument("--protocol", required=True)
     eval_cand.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(TAIPEI).date())
-    eval_cand.add_argument("--screening-years", type=int, default=1)
-    eval_cand.add_argument("--recent-years", type=int, default=1)
+    eval_cand.add_argument("--eval-years", type=int, default=1)
     eval_cand.add_argument("--limit", type=int)
     eval_cand.add_argument("--num-trials", type=int)
     eval_cand.add_argument("--record-trial", action="store_true")
@@ -218,8 +217,7 @@ def _run_rolling(args: argparse.Namespace) -> int:
                     draws,
                     args.protocol,
                     args.as_of,
-                    screening_years=args.screening_years,
-                    recent_years=args.recent_years,
+                    eval_years=args.eval_years,
                     limit=args.limit,
                     num_trials=args.num_trials,
                     record_trial=bool(args.record_trial),
