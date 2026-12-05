@@ -216,3 +216,44 @@ def test_summary_byte_stable_and_no_wall_clock() -> None:
                 check_no_wall_clock(v, f"{path}[{i}]")
 
     check_no_wall_clock(s1)
+
+
+def test_summary_mixed_compatible_with_legacy_entries() -> None:
+    draws = [
+        DrawRecord(
+            draw_id="2026-01-01",
+            draw_date=datetime.date(2026, 1, 1),
+            area1=(1, 2, 3, 4, 5, 6),
+            area2=1,
+        ),
+        DrawRecord(
+            draw_id="2026-01-05",
+            draw_date=datetime.date(2026, 1, 5),
+            area1=(1, 2, 7, 8, 9, 10),
+            area2=2,
+        ),
+        DrawRecord(
+            draw_id="2026-01-08",
+            draw_date=datetime.date(2026, 1, 8),
+            area1=(2, 3, 4, 11, 12, 13),
+            area2=5,
+        ),
+    ]
+    legacy_entry = _make_sample_entry("2026-01-01", "2026-01-01", "2026-01-05")
+    mixed_entry = _make_sample_entry("2026-01-05", "2026-01-05", "2026-01-08")
+    mixed_entry["predictions"]["mixed"] = {  # type: ignore[index]
+        "area1": {"picks": [2, 3, 4, 20, 21, 22]},
+        "area2": {"picks": [5]},
+    }
+
+    summary = build_summary([legacy_entry, mixed_entry], draws)
+    assert summary["aggregate"]["resolved_count"] == 2
+    assert summary["aggregate"]["mixed_resolved_count"] == 1
+    assert "mixed" not in summary["entries"][0]["picks"]
+    assert "mixed" not in summary["entries"][0]["hits"]
+    assert summary["entries"][1]["picks"]["mixed"] == {
+        "area1": [2, 3, 4, 20, 21, 22],
+        "area2": [5],
+    }
+    assert summary["entries"][1]["hits"]["mixed"] == {"area1": 3, "area2": 1}
+    assert summary["aggregate"]["mean_hits"]["mixed"] == {"area1": 3.0, "area2": 1.0}

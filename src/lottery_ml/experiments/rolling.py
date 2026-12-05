@@ -24,7 +24,7 @@ from lottery_ml.experiments.config import load_feature_config
 from lottery_ml.experiments.holdout import load_selection
 from lottery_ml.features.builder import build_candidate_rows, build_next_draw_rows
 from lottery_ml.forward.ledger import get_environment
-from lottery_ml.forward.predict import score_candidates, scoring_code_hash
+from lottery_ml.forward.predict import rank_fusion_picks, score_candidates, scoring_code_hash
 
 Record = dict[str, Any]
 AREAS = {"area1": (38, 6), "area2": (8, 1)}
@@ -196,6 +196,21 @@ def replay(root: Path, draws: list[DrawRecord], as_of: date, limit: int | None =
                         frame = build_candidate_rows(history, protocol.features)
                     frames = (frame.iloc[: i * 46], frame.iloc[i * 46 : (i + 1) * 46])
                 prediction = protocol.predict(training, actual.draw_date, version, frames)
+                write_json_artifact(path, prediction)
+            if version == "forward-v1" and any(
+                "mixed" not in prediction["areas"][area]["picks"] for area in AREAS
+            ):
+                if frame is None:
+                    frame = build_candidate_rows(history, protocol.features)
+                next_rows = frame.iloc[i * 46 : (i + 1) * 46]
+                for area, (_, k) in AREAS.items():
+                    area_rows = next_rows.loc[next_rows["area"] == area]
+                    numbers = [int(n) for n in area_rows["number"].tolist()]
+                    frequencies = [float(s) for s in area_rows["lifetime_rate"].tolist()]
+                    raw = [float(s) for s in prediction["areas"][area]["scores"]["raw"]]
+                    prediction["areas"][area]["picks"]["mixed"] = list(
+                        rank_fusion_picks(numbers, raw, frequencies, k)
+                    )
                 write_json_artifact(path, prediction)
             predictions[version] = prediction
         rows.append(

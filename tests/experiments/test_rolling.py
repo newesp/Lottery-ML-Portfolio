@@ -228,3 +228,48 @@ def test_missing_probabilities_and_replay_are_excluded() -> None:
     assert compare(plan, entries, draws)["excluded"][0]["reason"] == "missing_complete_scores"
     entry["kind"] = "replay"
     assert compare(plan, entries, draws)["excluded"][0]["reason"] == "not_forward_evidence"
+
+
+def test_v1_mixed_supported_in_v1_record_and_register_plan(tmp_path: Path) -> None:
+    from lottery_ml.forward.comparison import register_plan
+
+    sample = json.loads((ROOT / "artifacts/forward/ledger.jsonl").read_bytes().splitlines()[0])
+    legacy_rec = v1_record(sample)
+    assert "mixed" not in legacy_rec["areas"]["area1"]["picks"]
+
+    sample["predictions"]["mixed"] = {
+        "area1": {"picks": [1, 2, 3, 4, 5, 6]},
+        "area2": {"picks": [3]},
+    }
+    mixed_rec = v1_record(sample)
+    assert mixed_rec["areas"]["area1"]["picks"]["mixed"] == [1, 2, 3, 4, 5, 6]
+    assert mixed_rec["areas"]["area2"]["picks"]["mixed"] == [3]
+
+    # Copy required config files into tmp_path for register_plan
+    for rel in (
+        "configs/experiments/selection-v1.json",
+        "configs/experiments/rolling-v2.json",
+        "configs/features/v1.json",
+    ):
+        dest = tmp_path / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes((ROOT / rel).read_bytes())
+    # Copy development artifact referenced by selection-v1.json
+    dev_rel = "artifacts/experiments/development-v1.json"
+    dev_dest = tmp_path / dev_rel
+    dev_dest.parent.mkdir(parents=True, exist_ok=True)
+    dev_dest.write_bytes((ROOT / dev_rel).read_bytes())
+
+    plan_id = register_plan(
+        root=tmp_path,
+        name="v1-mixed-vs-v2-mixed",
+        area="area1",
+        metric="hits",
+        incumbent="forward-v1/mixed",
+        candidate="rolling-v2/mixed",
+        first=date(2099, 1, 5),
+        count=104,
+        margin=0.0,
+        now=datetime(2099, 1, 1, 12, 0, tzinfo=TAIPEI),
+    )
+    assert plan_id == "v1-mixed-vs-v2-mixed"

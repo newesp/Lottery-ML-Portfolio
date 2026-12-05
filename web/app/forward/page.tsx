@@ -187,6 +187,46 @@ export default function ForwardPage() {
                 )}
               </div>
 
+              {/* 混合選號 */}
+              <div className="forward-row">
+                <span className="forward-row-label">
+                  <b>混合選號</b>
+                  <small>
+                    {cutoffEntry?.hits?.mixed
+                      ? `命中第一區 ${cutoffEntry.hits.mixed.area1} 顆／第二區 ${cutoffEntry.hits.mixed.area2} 顆`
+                      : "模型＋歷史頻率名次融合"}
+                  </small>
+                </span>
+                {cutoffEntry ? (
+                  cutoffEntry.picks.mixed ? (
+                    <div className="ball-group">
+                      {cutoffEntry.picks.mixed.area1.map((n) => (
+                        <NumberBall
+                          key={n}
+                          number={n}
+                          area="area1"
+                          size="md"
+                          isHit={cutoffActual ? cutoffActual.area1.includes(n) : false}
+                        />
+                      ))}
+                      <span className="ball-sep" aria-hidden="true">+</span>
+                      <NumberBall
+                        number={cutoffEntry.picks.mixed.area2[0]}
+                        area="area2"
+                        size="md"
+                        isHit={cutoffActual ? cutoffActual.area2 === cutoffEntry.picks.mixed.area2[0] : false}
+                      />
+                    </div>
+                  ) : (
+                    <span className="muted">本期未登記</span>
+                  )
+                ) : (
+                  <div>
+                    <span className="status-pill neutral">盲測起始基準期</span>
+                  </div>
+                )}
+              </div>
+
               <div className="dispatch-footer">
                 {cutoffEntry && cutoffEntry.hits ? (
                   <>
@@ -258,6 +298,25 @@ export default function ForwardPage() {
                 </div>
               </div>
 
+              {/* 混合選號 */}
+              <div className="forward-row">
+                <span className="forward-row-label">
+                  <b>混合選號</b>
+                  <small>模型＋歷史頻率名次融合</small>
+                </span>
+                {latest_pending.predictions.mixed ? (
+                  <div className="ball-group">
+                    {latest_pending.predictions.mixed.area1.picks.map((n) => (
+                      <NumberBall key={n} number={n} area="area1" size="md" />
+                    ))}
+                    <span className="ball-sep" aria-hidden="true">+</span>
+                    <NumberBall number={latest_pending.predictions.mixed.area2.picks[0]} area="area2" size="md" />
+                  </div>
+                ) : (
+                  <span className="muted">自下一期起啟用登記</span>
+                )}
+              </div>
+
               <div className="dispatch-footer">
                 隨機選號理論期望命中：第一區 <b>{num(expected_hits_uniform.area1, 3)}</b> 顆／第二區 <b>{num(expected_hits_uniform.area2, 3)}</b> 顆
               </div>
@@ -292,6 +351,15 @@ export default function ForwardPage() {
             value={aggregate.resolved_count > 0 ? num(aggregate.mean_hits.historical_frequency.area1, 3) : "尚無資料"}
             label="歷史累積頻率第一區"
             note={`第二區 ${aggregate.resolved_count > 0 ? num(aggregate.mean_hits.historical_frequency.area2, 3) : "尚無資料"}`}
+          />
+          <Metric
+            value={aggregate.mean_hits.mixed ? num(aggregate.mean_hits.mixed.area1, 3) : "尚無資料"}
+            label="混合選號第一區平均"
+            note={
+              aggregate.mean_hits.mixed
+                ? `第二區 ${num(aggregate.mean_hits.mixed.area2, 3)}（${aggregate.mixed_resolved_count ?? 0} 期）`
+                : "自下一期起累計"
+            }
           />
           <Metric
             value={num(expected_hits_uniform.area1, 3)}

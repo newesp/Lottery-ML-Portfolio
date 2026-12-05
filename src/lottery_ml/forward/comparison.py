@@ -125,7 +125,7 @@ def register_plan(
         legacy = version == "forward-v1"
         if not legacy and not re.fullmatch(r"rolling-[a-z0-9-]+", version):
             raise ValueError("unknown protocol")
-        allowed: tuple[str, ...] = METHODS[:2] if legacy else METHODS
+        allowed: tuple[str, ...] = METHODS
         if metric == "brier":
             allowed = ("raw",) if legacy else ("raw", "adjusted")
         if method not in allowed:
@@ -193,7 +193,11 @@ def v1_record(entry: Record) -> Record:
         if scores is None and len(model["top_scores"]) == size:
             scores = [p for _, p in sorted(model["top_scores"])]
         areas[area] = {
-            "picks": {m: entry["predictions"][m][area]["picks"] for m in METHODS[:2]},
+            "picks": {
+                m: entry["predictions"][m][area]["picks"]
+                for m in METHODS
+                if m in entry["predictions"] and area in entry["predictions"][m]
+            },
             "scores": {"raw": scores} if scores is not None else {},
         }
     return {
@@ -403,7 +407,10 @@ def publish_methods(root: Path, draws: list[DrawRecord], methods: dict[str, str]
             entry = json.loads(record.read_bytes())
         if entry["cutoff_draw_id"] != draws[-1].draw_id:
             return
-        picks[area] = entry["areas"][area]["picks"][method]
+        area_picks = entry["areas"][area]["picks"]
+        if method not in area_picks:
+            return
+        picks[area] = area_picks[method]
     now = datetime.now(TAIPEI)
     if now < prediction_deadline(target):
         publish_once(

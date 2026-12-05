@@ -6,7 +6,12 @@ from pathlib import Path
 from lottery_ml.data.contracts import DrawRecord
 from lottery_ml.experiments.config import load_feature_config
 from lottery_ml.experiments.holdout import load_selection
-from lottery_ml.forward.predict import predict_next, serialize_predictions
+from lottery_ml.forward.predict import (
+    predict_next,
+    predict_next_with_mixed,
+    rank_fusion_picks,
+    serialize_predictions,
+)
 
 
 def _make_dummy_draws(n: int = 20) -> list[DrawRecord]:
@@ -51,3 +56,33 @@ def test_predict_next_deterministic() -> None:
     assert len(serialized1["model"]["area2"]["top_scores"]) == 8
     assert len(serialized1["historical_frequency"]["area1"]["picks"]) == 6
     assert len(serialized1["historical_frequency"]["area2"]["picks"]) == 1
+    assert "mixed" not in serialized1
+
+
+def test_predict_next_with_mixed_matches_base_and_rank_fusion() -> None:
+    root = Path(__file__).resolve().parents[2]
+    selection = load_selection(root / "configs" / "experiments" / "selection-v1.json", root)
+    feature_config = load_feature_config(root / "configs" / "features" / "v1.json")
+
+    draws = _make_dummy_draws(20)
+    target_date = date(2025, 1, 1)
+
+    base = serialize_predictions(predict_next(draws, selection, feature_config, target_date))
+    with_mixed = serialize_predictions(
+        predict_next_with_mixed(draws, selection, feature_config, target_date)
+    )
+
+    assert with_mixed["model"] == base["model"]
+    assert with_mixed["historical_frequency"] == base["historical_frequency"]
+    assert len(with_mixed["mixed"]["area1"]["picks"]) == 6
+    assert len(with_mixed["mixed"]["area2"]["picks"]) == 1
+
+    # Hand-check rank fusion tie-breaking (lowest rank sum wins, then smallest number).
+    picks = rank_fusion_picks(
+        numbers=[1, 2, 3, 4],
+        raw_scores=[0.1, 0.4, 0.3, 0.2],
+        frequency_scores=[0.4, 0.1, 0.3, 0.2],
+        k=2,
+    )
+    # Ranks: 1 -> 4+1=5, 2 -> 1+4=5, 3 -> 2+2=4, 4 -> 3+3=6 => top 2 are 3 and 1
+    assert picks == (1, 3)

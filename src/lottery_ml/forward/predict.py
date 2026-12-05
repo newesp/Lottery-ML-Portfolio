@@ -110,10 +110,61 @@ def score_candidates(
     return result
 
 
+def rank_fusion_picks(
+    numbers: list[int],
+    raw_scores: list[float],
+    frequency_scores: list[float],
+    k: int,
+) -> tuple[int, ...]:
+    ranks = pd.Series(raw_scores).rank(ascending=False) + pd.Series(frequency_scores).rank(
+        ascending=False
+    )
+    return top_k_numbers(numbers, (-ranks).tolist(), k)
+
+
+def predict_next_with_mixed(
+    draws: list[DrawRecord],
+    selection: SelectionProtocol,
+    feature_config: FeatureConfig,
+    target_date: date,
+) -> dict[str, dict[AreaName, AreaPrediction]]:
+    """Predict top numbers for the upcoming target draw, including rank-fused mixed picks."""
+    train_frame = build_candidate_rows(draws, feature_config)
+    next_frame = build_next_draw_rows(draws, target_date, target_date.isoformat(), feature_config)
+
+    model_preds: dict[AreaName, AreaPrediction] = {}
+    hf_preds: dict[AreaName, AreaPrediction] = {}
+    mixed_preds: dict[AreaName, AreaPrediction] = {}
+    for area_name, (numbers, scores, hf_scores) in score_candidates(
+        train_frame, next_frame, selection, feature_config
+    ).items():
+        k = 6 if area_name == "area1" else 1
+        model_picks = top_k_numbers(numbers, scores, k)
+
+        score_limit = 10 if area_name == "area1" else 8
+        paired = sorted(zip(numbers, scores, strict=True), key=lambda x: (-x[1], x[0]))
+        top_scores = tuple((num, round(score, 6)) for num, score in paired[:score_limit])
+        model_preds[area_name] = AreaPrediction(
+            picks=model_picks, scores=top_scores, raw=tuple(scores)
+        )
+
+        hf_picks = top_k_numbers(numbers, hf_scores, k)
+        hf_preds[area_name] = AreaPrediction(picks=hf_picks, scores=())
+
+        mixed = rank_fusion_picks(numbers, scores, hf_scores, k)
+        mixed_preds[area_name] = AreaPrediction(picks=mixed, scores=())
+
+    return {
+        "model": model_preds,
+        "historical_frequency": hf_preds,
+        "mixed": mixed_preds,
+    }
+
+
 def serialize_predictions(
     predictions: dict[str, dict[AreaName, AreaPrediction]],
 ) -> dict[str, dict[str, object]]:
-    return {
+    payload: dict[str, dict[str, object]] = {
         "model": {
             "area1": {
                 "picks": list(predictions["model"]["area1"].picks),
@@ -135,3 +186,13 @@ def serialize_predictions(
             },
         },
     }
+    if "mixed" in predictions:
+        payload["mixed"] = {
+            "area1": {
+                "picks": list(predictions["mixed"]["area1"].picks),
+            },
+            "area2": {
+                "picks": list(predictions["mixed"]["area2"].picks),
+            },
+        }
+    return payload

@@ -400,22 +400,26 @@ def _write_step_summary(root: Path, result: dict[str, Any]) -> None:
         if pending:
             p_model = pending["predictions"]["model"]
             p_hf = pending["predictions"]["historical_frequency"]
+            p_mixed = pending["predictions"].get("mixed")
             m_a1 = ", ".join(f"{n:02d}" for n in p_model["area1"]["picks"])
             m_a2 = f"{p_model['area2']['picks'][0]:02d}"
             hf_a1 = ", ".join(f"{n:02d}" for n in p_hf["area1"]["picks"])
             hf_a2 = f"{p_hf['area2']['picks'][0]:02d}"
 
-            lines.extend(
-                [
-                    "#### Upcoming Draw Predictions",
-                    "",
-                    "| Model / Baseline | Area 1 (第一區) | Area 2 (第二區) |",
-                    "|---|---|---|",
-                    f"| Selection-v1 Model Ensemble | `{m_a1}` | `{m_a2}` |",
-                    f"| Historical Frequency Baseline | `{hf_a1}` | `{hf_a2}` |",
-                    "",
-                ]
-            )
+            table_rows = [
+                "#### Upcoming Draw Predictions",
+                "",
+                "| Model / Baseline | Area 1 (第一區) | Area 2 (第二區) |",
+                "|---|---|---|",
+                f"| Selection-v1 Model Ensemble | `{m_a1}` | `{m_a2}` |",
+                f"| Historical Frequency Baseline | `{hf_a1}` | `{hf_a2}` |",
+            ]
+            if p_mixed:
+                mix_a1 = ", ".join(f"{n:02d}" for n in p_mixed["area1"]["picks"])
+                mix_a2 = f"{p_mixed['area2']['picks'][0]:02d}"
+                table_rows.append(f"| Mixed Rank Fusion (混合選號) | `{mix_a1}` | `{mix_a2}` |")
+            table_rows.append("")
+            lines.extend(table_rows)
 
         if last_resolved and last_resolved.get("actual") and last_resolved.get("hits"):
             act_a1 = ", ".join(f"{n:02d}" for n in last_resolved["actual"]["area1"])
@@ -424,20 +428,25 @@ def _write_step_summary(root: Path, result: dict[str, Any]) -> None:
             m_h2 = last_resolved["hits"]["model"]["area2"]
             hf_h1 = last_resolved["hits"]["historical_frequency"]["area1"]
             hf_h2 = last_resolved["hits"]["historical_frequency"]["area2"]
+            mix_hits = last_resolved["hits"].get("mixed")
 
-            lines.extend(
-                [
-                    f"#### Previous Resolved Draw ({last_resolved['target_draw_id']})",
-                    "",
-                    f"- **Actual Winning Numbers**: Area 1 `[{act_a1}]`, Area 2 `{act_a2}`",
-                    f"- **Model Hits**: Area 1: **{m_h1}** / 6, Area 2: **{m_h2}** / 1",
-                    (
-                        f"- **Historical Frequency Hits**: "
-                        f"Area 1: **{hf_h1}** / 6, Area 2: **{hf_h2}** / 1"
-                    ),
-                    "",
-                ]
-            )
+            resolved_lines = [
+                f"#### Previous Resolved Draw ({last_resolved['target_draw_id']})",
+                "",
+                f"- **Actual Winning Numbers**: Area 1 `[{act_a1}]`, Area 2 `{act_a2}`",
+                f"- **Model Hits**: Area 1: **{m_h1}** / 6, Area 2: **{m_h2}** / 1",
+                (
+                    f"- **Historical Frequency Hits**: "
+                    f"Area 1: **{hf_h1}** / 6, Area 2: **{hf_h2}** / 1"
+                ),
+            ]
+            if mix_hits:
+                resolved_lines.append(
+                    f"- **Mixed Hits**: Area 1: **{mix_hits['area1']}** / 6, "
+                    f"Area 2: **{mix_hits['area2']}** / 1"
+                )
+            resolved_lines.append("")
+            lines.extend(resolved_lines)
 
         disclaimer = (
             "> **免責聲明 (Disclaimer)**：本專案為機器學習與彩券隨機性之學術研究，"

@@ -20,6 +20,7 @@ const VERSION_LABELS: Record<string, string> = {
 const METHOD_LABELS: Record<string, string> = {
   "forward-v1/model": "v1 模型（全部歷史・現役）",
   "forward-v1/historical_frequency": "v1 歷史頻率（全部歷史）",
+  "forward-v1/mixed": "v1 混合選號（全部歷史）",
   "rolling-v2/model": "v2 模型（近 8 年）",
   "rolling-v2/historical_frequency": "v2 歷史頻率（近 8 年）",
   "rolling-v2/mixed": "v2 混合選號（近 8 年）",

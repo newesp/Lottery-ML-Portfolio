@@ -15,7 +15,11 @@ from lottery_ml.evaluation.metrics import expected_uniform_hits
 from lottery_ml.experiments.artifacts import write_json_artifact
 from lottery_ml.experiments.config import FeatureConfig
 from lottery_ml.experiments.holdout import SelectionProtocol
-from lottery_ml.forward.predict import predict_next, scoring_code_hash, serialize_predictions
+from lottery_ml.forward.predict import (
+    predict_next_with_mixed,
+    scoring_code_hash,
+    serialize_predictions,
+)
 from lottery_ml.forward.schedule import (
     TAIPEI,
     next_draw_date,
@@ -181,11 +185,16 @@ def build_summary(
         model_picks_a2 = list(entry["predictions"]["model"]["area2"]["picks"])
         hf_picks_a1 = list(entry["predictions"]["historical_frequency"]["area1"]["picks"])
         hf_picks_a2 = list(entry["predictions"]["historical_frequency"]["area2"]["picks"])
+        mixed_pred = entry["predictions"].get("mixed")
+        mixed_picks_a1 = list(mixed_pred["area1"]["picks"]) if mixed_pred else None
+        mixed_picks_a2 = list(mixed_pred["area2"]["picks"]) if mixed_pred else None
 
-        picks_payload = {
+        picks_payload: dict[str, Any] = {
             "model": {"area1": model_picks_a1, "area2": model_picks_a2},
             "historical_frequency": {"area1": hf_picks_a1, "area2": hf_picks_a2},
         }
+        if mixed_picks_a1 is not None and mixed_picks_a2 is not None:
+            picks_payload["mixed"] = {"area1": mixed_picks_a1, "area2": mixed_picks_a2}
 
         if target_draw is None:
             status = "pending"
@@ -224,6 +233,11 @@ def build_summary(
                 "model": {"area1": m_a1_hits, "area2": m_a2_hits},
                 "historical_frequency": {"area1": hf_a1_hits, "area2": hf_a2_hits},
             }
+            if mixed_picks_a1 is not None and mixed_picks_a2 is not None:
+                hits["mixed"] = {
+                    "area1": len(set(mixed_picks_a1) & set(target_draw.area1)),
+                    "area2": 1 if target_draw.area2 in mixed_picks_a2 else 0,
+                }
 
         summary_entries.append(
             {
@@ -241,11 +255,14 @@ def build_summary(
 
     resolved = [e for e in summary_entries if e["status"] == "resolved"]
     resolved_count = len(resolved)
+    mixed_resolved = [e for e in resolved if e["hits"] and "mixed" in e["hits"]]
+    mixed_resolved_count = len(mixed_resolved)
 
     if resolved_count == 0:
-        mean_hits = {
+        mean_hits: dict[str, Any] = {
             "model": {"area1": 0.0, "area2": 0.0},
             "historical_frequency": {"area1": 0.0, "area2": 0.0},
+            "mixed": None,
         }
         unpredicted_draws_since_start = 0
     else:
@@ -257,9 +274,24 @@ def build_summary(
         hf_a2_mean = round(
             sum(e["hits"]["historical_frequency"]["area2"] for e in resolved) / resolved_count, 6
         )
+        mixed_mean: dict[str, float] | None = None
+        if mixed_resolved_count > 0:
+            mixed_mean = {
+                "area1": round(
+                    sum(e["hits"]["mixed"]["area1"] for e in mixed_resolved)
+                    / mixed_resolved_count,
+                    6,
+                ),
+                "area2": round(
+                    sum(e["hits"]["mixed"]["area2"] for e in mixed_resolved)
+                    / mixed_resolved_count,
+                    6,
+                ),
+            }
         mean_hits = {
             "model": {"area1": m_a1_mean, "area2": m_a2_mean},
             "historical_frequency": {"area1": hf_a1_mean, "area2": hf_a2_mean},
+            "mixed": mixed_mean,
         }
         first_target_date = min(draws_by_id[e["target_draw_id"]].draw_date for e in resolved)
         occurred_ids = {d.draw_id for d in draws if d.draw_date >= first_target_date}
@@ -278,6 +310,7 @@ def build_summary(
         "entries": summary_entries,
         "aggregate": {
             "resolved_count": resolved_count,
+            "mixed_resolved_count": mixed_resolved_count,
             "mean_hits": mean_hits,
             "unpredicted_draws_since_start": unpredicted_draws_since_start,
         },
@@ -320,7 +353,7 @@ def create_entry(
     elif now >= deadline:
         status = "skipped_late"
     else:
-        predictions = predict_next(draws, selection, feature_config, target_date)
+        predictions = predict_next_with_mixed(draws, selection, feature_config, target_date)
         serialized_preds = serialize_predictions(predictions)
         selection_sha = hashlib.sha256(selection_path.read_bytes()).hexdigest()
         feature_config_sha = hashlib.sha256(feature_config_path.read_bytes()).hexdigest()

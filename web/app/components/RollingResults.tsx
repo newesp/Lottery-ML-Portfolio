@@ -103,7 +103,6 @@ function comparisonScores(c: Comparison) {
 }
 
 type Forward = {
-  missed?: { target: string; version: string }[];
   published_methods: Record<Area, string | null>;
   last_publication: {
     target: string;
@@ -257,20 +256,6 @@ export function RollingForward() {
         v2 只用最近 8 年開獎紀錄重新訓練，與現役的 v1（全部歷史）同步在開獎前登記，開獎後再一起對照成績。
       </p>
       <VersionLegend />
-
-      {!!forward?.missed?.length && (
-        <details className="rolling-details">
-          <summary>錯過登記期限 {forward.missed.length} 筆</summary>
-          <Grid
-            caption="逾時未登記的方案"
-            headings={["目標開獎日", "版本"]}
-            rows={forward.missed.map((row) => [
-              row.target,
-              versionLabel(row.version),
-            ])}
-          />
-        </details>
-      )}
 
       {entries.length === 0 ? (
         <Callout tone="neutral" title="尚未累積 v2 事前登記">

@@ -43,6 +43,8 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
               <th scope="col">模型命中</th>
               <th scope="col">歷史頻率選號</th>
               <th scope="col">歷史頻率命中</th>
+              <th scope="col">混合選號</th>
+              <th scope="col">混合選號命中</th>
             </tr>
           </thead>
           <tbody>
@@ -160,6 +162,42 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
                         第一區 <b>{entry.hits.historical_frequency.area1}</b>{" "}
                         顆／第二區{" "}
                         <b>{entry.hits.historical_frequency.area2}</b> 顆
+                      </span>
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
+                  </td>
+                  <td>
+                    {entry.picks.mixed ? (
+                      <div className="ball-group">
+                        {entry.picks.mixed.area1.map((n) => (
+                          <NumberBall
+                            key={n}
+                            number={n}
+                            area="area1"
+                            isHit={actualA1.includes(n)}
+                            size="sm"
+                          />
+                        ))}
+                        <span className="ball-sep" aria-hidden="true">
+                          +
+                        </span>
+                        <NumberBall
+                          number={entry.picks.mixed.area2[0]}
+                          area="area2"
+                          isHit={actualA2 === entry.picks.mixed.area2[0]}
+                          size="sm"
+                        />
+                      </div>
+                    ) : (
+                      <span className="muted">—</span>
+                    )}
+                  </td>
+                  <td>
+                    {entry.hits?.mixed ? (
+                      <span className="hits-tag">
+                        第一區 <b>{entry.hits.mixed.area1}</b> 顆／第二區{" "}
+                        <b>{entry.hits.mixed.area2}</b> 顆
                       </span>
                     ) : (
                       <span className="muted">—</span>

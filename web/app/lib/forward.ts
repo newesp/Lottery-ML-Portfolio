@@ -21,6 +21,10 @@ export type ForwardEntry = {
       area1: number[];
       area2: number[];
     };
+    mixed?: {
+      area1: number[];
+      area2: number[];
+    } | null;
   };
   hits: {
     model: {
@@ -31,6 +35,10 @@ export type ForwardEntry = {
       area1: number;
       area2: number;
     };
+    mixed?: {
+      area1: number;
+      area2: number;
+    } | null;
   } | null;
 };
 
@@ -62,6 +70,14 @@ export type LatestPending = {
         picks: number[];
       };
     };
+    mixed?: {
+      area1: {
+        picks: number[];
+      };
+      area2: {
+        picks: number[];
+      };
+    } | null;
   };
 };
 
@@ -77,6 +93,7 @@ export type ForwardSummary = {
   entries: ForwardEntry[];
   aggregate: {
     resolved_count: number;
+    mixed_resolved_count?: number;
     mean_hits: {
       model: {
         area1: number;
@@ -86,6 +103,10 @@ export type ForwardSummary = {
         area1: number;
         area2: number;
       };
+      mixed?: {
+        area1: number;
+        area2: number;
+      } | null;
     };
     unpredicted_draws_since_start: number;
   };
