@@ -1,0 +1,43 @@
+{
+  "area": "area1",
+  "candidate": "rolling-v2/historical_frequency",
+  "environments": {
+    "forward-v1": {
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.12.16",
+      "scikit-learn": "1.9.1"
+    },
+    "rolling-v2": {
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.5",
+      "pandas": "2.3.3",
+      "python": "3.12.16",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "first": "2026-12-10",
+  "id": "area1-v2-hf-round1",
+  "identities": {
+    "forward-v1": {
+      "code_sha256": "f2e68d77ae65dcdafc84b3edafd0919c11304e602bb0451430d35b68e011ac0e",
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa"
+    },
+    "rolling-v2": {
+      "code_sha256": "a09bb9f01e31b882c01748fcb350a56c1f4cc0de334b639a56bb9f85b9cf7d0c",
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "protocol_sha256": "b394e912e4343e71b82e51c2cf2836419000f052e4faf93d4d054d975892994f",
+      "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa"
+    }
+  },
+  "incumbent": "forward-v1/model",
+  "margin": 0.0,
+  "metric": "hits",
+  "references": {},
+  "registered_at": "2026-12-05T18:11:49.161972+08:00",
+  "required": 104,
+  "resamples": 10000,
+  "seed": 2026
+}
