@@ -61,6 +61,9 @@ docs/          系統架構、機器學習方法論、模型卡與規格文件
 - [ML 方法與評估](docs/ml-methodology.md)
 - [Model Card](docs/model-card.md)
 - [資料管線](docs/data-pipeline.md)
+- [雙軌自主探索與前瞻換版治理規格](docs/specs/autonomous-research-and-review.md)
+- [選號方案評估紀錄](docs/model-review-history.md)
+- [自主實驗探索紀錄](docs/research-history.md)
 
 v1 以繁體中文與台灣慣用技術詞彙撰寫，並保留關鍵英文術語方便對照查詢；v2 規劃加入人工校對的中英語系切換。
 
@@ -68,7 +71,8 @@ v1 以繁體中文與台灣慣用技術詞彙撰寫，並保留關鍵英文術�
 
 - `CI`：執行 Python 單元測試／Ruff／mypy，以及前端 TypeScript 型別檢查／ESLint／靜態建置
 - `Deploy GitHub Pages`：`main` 分支更新後自動建置並部署 `web/out`
-- `Update verified lottery data`：每週二、週五台灣時間 09:17（12:17 複檢）自動抓取最新開獎資料；驗證通過後執行 `forward predict`，將下期預測以 Append-only 規則寫入前瞻盲測帳本
+- `Update verified lottery data`：每週二、週五台灣時間 09:17（12:17 複檢）自動抓取最新開獎資料；驗證通過後執行 `forward predict`、`forward predict-v2` 與 `experiments walk-forward`，將下期預測以 Append-only 規則寫入前瞻盲測帳本並更新近一年逐期回測
+- `Lottery Model Research` / `Lottery Model Review`：透過本機排程外殼分別執行自主候選探索（`experiments evaluate-candidate --record-trial`）與前瞻 104 期換版治理（`forward register-comparison`）
 
 ## 免責聲明
 

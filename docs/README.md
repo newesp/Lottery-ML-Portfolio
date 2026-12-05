@@ -14,6 +14,9 @@
 - [前瞻盲測帳本規格](specs/forward-test-ledger.md)
 - [Holdout v1.1 勘誤說明](specs/holdout-v1.1-erratum.md)
 - [近八年訓練與近一年逐期驗證規格](specs/rolling-eight-year-validation.md)
+- [雙軌自主探索與前瞻換版治理規格](specs/autonomous-research-and-review.md)
+- [選號方案評估紀錄](model-review-history.md)
+- [自主實驗探索紀錄](research-history.md)
 
 ## 規劃與延伸主題
 
