@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-logreg-shrink",
+  "hypothesis": "Replacing unpruned random_forest with strongly L2-regularized logistic_regression (C=0.01) and uniform shrinkage (area1=0.85, area2=0.90) reduces probability overconfidence and improves Brier score over forward-v1/raw and rolling-v2/adjusted across screening and recent splits while staying near the uniform baseline.",
+  "training_years": 8,
+  "report_years": 1,
+  "selection": "configs/experiments/selection-logreg-shrink.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": {
+    "area1": 0.85,
+    "area2": 0.9
+  }
+}

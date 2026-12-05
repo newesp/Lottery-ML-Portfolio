@@ -1,0 +1,30 @@
+{
+  "schema_version": "2.0.0",
+  "selection_id": "selection-logreg-shrink",
+  "holdout_start": "2024-01-01",
+  "selection_metric": "walk_forward_screening",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 2026,
+  "areas": {
+    "area1": {
+      "model": "logistic_regression",
+      "feature_set": "frequency_gap",
+      "config_id": "lr-c0.01",
+      "parameters": {
+        "config_id": "lr-c0.01",
+        "C": 0.01
+      },
+      "seeds": [17, 42, 2026]
+    },
+    "area2": {
+      "model": "logistic_regression",
+      "feature_set": "frequency",
+      "config_id": "lr-c0.01",
+      "parameters": {
+        "config_id": "lr-c0.01",
+        "C": 0.01
+      },
+      "seeds": [17, 42, 2026]
+    }
+  }
+}

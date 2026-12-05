@@ -1,0 +1,236 @@
+{
+  "as_of": "2026-12-05",
+  "bonferroni_alpha": 0.05,
+  "counts": {
+    "combined": 104,
+    "recent": 52,
+    "screening": 52,
+    "skipped": 0
+  },
+  "data_through": "2026-12-03",
+  "effective_trials": 1,
+  "environment": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.0",
+    "pandas": "2.3.3",
+    "python": "3.14.3",
+    "scikit-learn": "1.9.1"
+  },
+  "eval_start": "2025-12-05",
+  "gates": {
+    "area1": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.05,
+          "estimate": 0.0016544626496568843,
+          "lower": 0.000853441275792359,
+          "upper": 0.002404338952254261
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.05,
+          "estimate": 0.00156970527495055,
+          "lower": 0.0007524563664493322,
+          "upper": 0.002373955175405895
+        },
+        "pass": true,
+        "selected_method": "rolling-logreg-shrink/raw"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.20192307692307693,
+          "lower": -0.038461538461538464,
+          "upper": 0.4326923076923077
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.20192307692307693,
+          "lower": -0.038461538461538464,
+          "upper": 0.4326923076923077
+        },
+        "pass": false,
+        "selected_method": "rolling-logreg-shrink/historical_frequency"
+      }
+    },
+    "area2": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.05,
+          "estimate": 0.002449898402939304,
+          "lower": 0.001200281054263653,
+          "upper": 0.0037153951330501996
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.05,
+          "estimate": 0.0027900862065732557,
+          "lower": 0.0014505545703143168,
+          "upper": 0.004098199119581851
+        },
+        "pass": true,
+        "selected_method": "rolling-logreg-shrink/raw"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.08653846153846154,
+          "lower": 0.0,
+          "upper": 0.17307692307692307
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": 0.028846153846153848,
+          "lower": -0.028846153846153848,
+          "upper": 0.09615384615384616
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.08653846153846154,
+          "lower": 0.0,
+          "upper": 0.17307692307692307
+        },
+        "pass": false,
+        "selected_method": "rolling-logreg-shrink/mixed"
+      }
+    }
+  },
+  "hypothesis": "Replacing unpruned random_forest with strongly L2-regularized logistic_regression (C=0.01) and uniform shrinkage (area1=0.85, area2=0.90) reduces probability overconfidence and improves Brier score over forward-v1/raw and rolling-v2/adjusted across screening and recent splits while staying near the uniform baseline.",
+  "identity": {
+    "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+    "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+    "protocol_sha256": "bbc43a5db61d3b6db3c5c8e4ce510cf02652c5c8b751cc6ec9f9ab2cc0687c36",
+    "selection_sha256": "3b65d3ce8b4def8eccc8f25a2ed145700660f357a0f15d1b797886ad86aac388"
+  },
+  "kind": "candidate_evaluation",
+  "mean_draw_seconds": 7.843926145193668,
+  "protocol_id": "rolling-logreg-shrink",
+  "qualified": true,
+  "recent_start": "2026-06-08",
+  "schema_version": 1,
+  "skipped": [],
+  "splits": {
+    "area1": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.13298168866749194,
+          "reduction_vs_v1_raw": 0.0016544626496568843,
+          "reduction_vs_v2_adjusted": 0.00156970527495055,
+          "uniform_mean": 0.1329639889196676,
+          "v1_raw_mean": 0.13463615131714884,
+          "v2_adjusted_mean": 0.1345513939424425,
+          "vs_uniform": 1.7699747824379103e-05
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 1.0576923076923077,
+          "diff_vs_v1_model": 0.20192307692307693,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.8557692307692307,
+          "v2_hf_mean": 1.0576923076923077
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.13302955973586494,
+          "reduction_vs_v1_raw": 0.0014937322974335626,
+          "reduction_vs_v2_adjusted": 0.001686330875455822,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.1345232920332985,
+          "v2_adjusted_mean": 0.13471589061132078,
+          "vs_uniform": 6.557081619736167e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.9807692307692307,
+          "diff_vs_v1_model": 0.21153846153846154,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.7692307692307693,
+          "v2_hf_mean": 0.9807692307692307
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.132933817599119,
+          "reduction_vs_v1_raw": 0.0018151930018802062,
+          "reduction_vs_v2_adjusted": 0.0014530796744452782,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.13474901060099917,
+          "v2_adjusted_mean": 0.1343868972735642,
+          "vs_uniform": -3.0171320548603462e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 1.1346153846153846,
+          "diff_vs_v1_model": 0.19230769230769232,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.9423076923076923,
+          "v2_hf_mean": 1.1346153846153846
+        }
+      }
+    },
+    "area2": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.10928402389314198,
+          "reduction_vs_v1_raw": 0.002449898402939304,
+          "reduction_vs_v2_adjusted": 0.0027900862065732557,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.1117339222960813,
+          "v2_adjusted_mean": 0.11207411009971525,
+          "vs_uniform": -9.09761068580061e-05
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 0.18269230769230768,
+          "diff_vs_v1_model": 0.08653846153846154,
+          "diff_vs_v2_hf": 0.028846153846153848,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.15384615384615385
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.10950732251535607,
+          "reduction_vs_v1_raw": 0.0026349264089890446,
+          "reduction_vs_v2_adjusted": 0.0032160013729953005,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.1121422489243451,
+          "v2_adjusted_mean": 0.11272332388835136,
+          "vs_uniform": 0.00013232251535604298
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.11538461538461539,
+          "diff_vs_v1_model": 0.0,
+          "diff_vs_v2_hf": -0.038461538461538464,
+          "v1_model_mean": 0.11538461538461539,
+          "v2_hf_mean": 0.15384615384615385
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.10906072527092794,
+          "reduction_vs_v1_raw": 0.002264870396889564,
+          "reduction_vs_v2_adjusted": 0.0023641710401512105,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11132559566781754,
+          "v2_adjusted_mean": 0.11142489631107916,
+          "vs_uniform": -0.0003142747290720552
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.25,
+          "diff_vs_v1_model": 0.17307692307692307,
+          "diff_vs_v2_hf": 0.09615384615384616,
+          "v1_model_mean": 0.07692307692307693,
+          "v2_hf_mean": 0.15384615384615385
+        }
+      }
+    }
+  }
+}
