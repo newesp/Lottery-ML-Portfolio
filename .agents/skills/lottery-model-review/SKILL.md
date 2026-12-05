@@ -1,33 +1,35 @@
 ---
 name: lottery-model-review
-description: 定期評估 Lottery-ML-Portfolio 的選號與機率預測，比較現役、新方案及曾經停用的版本，決定留用、改進、封存或恢復。
+description: 定期評估 Lottery-ML-Portfolio 的選號與機率預測，比較現役、候選及封存方案；自動補齊前瞻正式比較登記並執行滿期換版決定。
 ---
 
 # 威力彩模型評估
 
-先讀專案根目錄的 `docs/model-review-history.md`，找到各區現役、候選、封存清單、上次資料截止期與下一次判定條件。近八年訓練、近一年報表、三種選號及機率調整見 `docs/specs/rolling-eight-year-validation.md`。核對 CLI、設定、實驗產物與前瞻帳本，確認哪些方案已能出號。
+先讀專案根目錄的 `docs/model-review-history.md`、`docs/research-history.md`、`configs/experiments/forward-methods.json` 與 `artifacts/forward/v2/summary.json`，確認各區現役、候選、封存清單、上次資料截止期與進行中的正式比較。近八年訓練與驗證規則見 `docs/specs/rolling-eight-year-validation.md`。
+
+在 Windows 本機執行專案 CLI 時，以工作區 `src` 為 `PYTHONPATH` 執行 `python -m lottery_ml.cli ...`。
 
 ## 每輪檢查
 
-1. 依台北日期記錄報表日、資料最新期、帳本截止期、已結算與待結算期數。檢查快照、版本、登記時間、預測對應的實際開獎日及命中數。列出漏登、逾時、重複與勘誤。相同輸入及方案狀態已評過就沿用原紀錄。資料訂正時保留前次結論，追加更正及原因。
-2. 歷史比較使用相同目標期、資料快照及計分規則，重播各版實際出號流程。v1 每期用當時全部歷史重訓；舊 265 期封存測試只訓練一次。v2 每期限定過去八年。規格尚待實作時，標「待實作」並記下下一個可驗收項目。歷史重播用來挑值得追蹤的候選，開獎前已登記的共同期數才用來決定換版。
-3. 各區分開對同一期計算「候選命中數減現役命中數」。第一區報平均每期多中幾個，第二區報各自命中幾期、共同分母及命中率差。附歷史頻率及均勻選號的理論平均。若比較機率，取每期全區號碼的 Brier score，差值用現役減候選，正值代表候選較好。缺完整分數時標「無法評估」。選號與機率可各自決定留用版本。
-4. 每四週查看進度，近一年成績供觀察。正式比較於開獎前登記兩個版本、參與區域、每區一個主要指標、實用改善幅度、起始期、結束條件及區間算法。若探索過多個模型或選號策略，先用回測每區選出一個挑戰者，再開始前瞻登記。模型、權重或視窗一改就另立版本。
+1. 依台北日期記錄報表日、資料最新期、帳本截止期、已結算與待結算期數。檢查快照、版本、登記時間、預測對應的實際開獎日及命中數。列出漏登、逾時、重複與勘誤。禁止刪改既有 `artifacts/forward/ledger.jsonl` 或已發布的 `entries`、`missed`、`plans`、`decisions`、`publications`。
+2. 歷史比較使用相同目標期、資料快照及計分規則。開獎前已登記的共同期數才用來決定換版。
+3. 各區分開對同一期計算「候選命中數減現役命中數」。第一區報平均每期多中幾個，第二區報各自命中幾期、共同分母及命中率差，並附均勻選號理論平均。比較機率時取每期全區號碼的 Brier score，差值用現役減候選，正值代表候選較好。缺完整分數時標「無法評估」。
+4. 檢查 `artifacts/forward/v2/summary.json` 的 `comparisons` 與 `configs/experiments/forward-methods.json` 的 `parallel_protocols`、`published`。
 
-## 怎麼下決定
+## 自動登記與執行換版決定
 
-有事前登記則沿用登記規則。首次試行建議每區取登記後最早 **104 個雙方都事前出號且已結算的共同期數**，只在滿期後判定一次。四週的進度報告不重開檢定。104 期是作業預設，微小效果可能需要更多期數。留意缺漏是否集中在特定方案或期間，有選擇偏差時須釐清後再決定。
+1. **補齊未啟動的正式命中比較**：檢查 `area1` 與 `area2` 是否各有狀態為 `collecting` 的 `hits` 比較。若缺任一區，找出最早尚未出號、尚未被 `artifacts/forward/ledger.jsonl` 或 `artifacts/forward/v2/entries/*/*.json` 登記且未逾截止時間的未來開獎日作為 `--first`，立即執行 `python -m lottery_ml.cli forward register-comparison` 啟動對決（預設 `--count 104 --margin 0.0`）：
+   - 若無較新的已通過研究候選，第一區登記 `--id area1-v2-hf-round1 --area area1 --metric hits --incumbent forward-v1/model --candidate rolling-v2/historical_frequency`，第二區登記 `--id area2-v2-hf-round1 --area area2 --metric hits --incumbent forward-v1/model --candidate rolling-v2/historical_frequency`。
+   - 若 `parallel_protocols` 中已有在 `docs/research-history.md` 標記通過 `brier` 門檻的候選方案 `<proto>`，且 `area2` 尚未有進行中的 `brier` 比較（`forward-v1/raw` 在第二區具完整 8 顆球機率分數），補登 `--id area2-<proto>-brier-round1 --area area2 --metric brier --incumbent forward-v1/raw --candidate <proto>/adjusted`。
+   - 登記完成後執行 `python -m lottery_ml.cli forward summarize-v2` 重建摘要。
+2. **執行滿期（104／104）決定**：每場比較只在登記後最早 **104 個雙方都事前出號且已結算的共同期數**滿額後判定一次（95% 逐期配對 bootstrap，10,000 次，seed 2026）。若 `summary.json` 顯示比較已結案且 `exclusions_require_review` 為 `false`：
+   - `promote`：對 `hits` 比較，更新 `configs/experiments/forward-methods.json` 的 `published[area]` 為勝出的 `candidate`。
+   - `archive`：記錄封存決定；若無 `published` 欄位與進行中比較仍引用該協定，將它從 `parallel_protocols` 移除。
+   - `retain`：保留現役並結案，讓後續已通過研究篩選的挑戰者接棒登記。
+   - 若 `exclusions_require_review` 為 `true`，保持 `published` 不動，在紀錄中註明須人工覆核排除期數。
 
-用專案的逐期配對 bootstrap（10,000 次，seed 2026）估計平均差的 95% 區間。區間下限高於事前登記的實用改善幅度（預設 0）才改用候選。區間跨門檻則留用現役，滿期後結案；期數不足就繼續收集。若整個區間都低於門檻，封存候選，記錄這次落敗的區域與期間。區間是操作依據，交代訓練資料重疊、樣本數及多輪嘗試對解讀的限制。
+## 留下紀錄與驗證
 
-成效落後時，根據一個具體現象提出一個可推翻的改進假設。寫明只改哪個因素、預期改善哪區與哪個指標、對照版本，以及何種結果會放棄。查封存清單有沒有相同實驗。新方案先走重播，再登記前瞻比較。
+每次有新結算證據、新登記的正式比較或新換版決定時，將日期、資料識別、各區現役與候選、證據類型、共同期數、效果差與區間、門檻、決定、理由及下一次判定條件追加到 `docs/model-review-history.md`。若全部輸入、比較進度與上次相同且沒有新行動，不追加重複段落。
 
-## 如何恢復舊版
-
-保留版本 ID、可執行的程式提交或快照、設定與雜湊、特徵與種子、資料範圍、環境、逐期結果及採用或停用理由。恢復前用原設定重現一筆已知選號。缺少還原材料就記明缺口。
-
-若封存的 A 仍同步出號，且 A 與現役 B 已事先登記這場比較，使用該比較的共同期數。若 A 已停止出號，先重播同一段歷史，值得再試就恢復 A 的平行登記。A 與 B 在新一期開獎前各交一組答案，適用同一換版條件。A 勝出時記「恢復 A」並連回原版。過往不同年份的最高分只作為重驗理由。
-
-## 留下紀錄
-
-每次有新證據或決策，將日期、資料識別、各區的現役與候選、證據類型、共同期數、效果差與區間、門檻、決定、理由及下一次判定條件追加到 `docs/model-review-history.md`。封存及復用連回舊決策。分別記錄「評估選定版」和「實際出號版」，核對下一筆正式登記後才標為切換生效。提交、發布及更動正式出號設定依當次授權執行。用繁體中文先說本次留誰，再說證據和下一次要等什麼。
+結束前在工作區執行 `python -m pytest -q`、`python -m ruff check .` 與 `python -m mypy src/lottery_ml`，確認全數通過。最後用繁體中文先說明本次留誰與執行了哪些登記／切換動作，再列證據與下次觀察條件。

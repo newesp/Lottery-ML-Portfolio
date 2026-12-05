@@ -91,6 +91,19 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--root", type=Path, default=Path.cwd())
     verify.add_argument("--entry", type=Path, required=True)
     verify.add_argument("--dataset", type=Path, default=Path("data/processed/power-lottery.json"))
+    eval_cand = experiment_commands.add_parser(
+        "evaluate-candidate",
+        help="evaluate a declarative candidate protocol across screening and recent splits",
+    )
+    eval_cand.add_argument("--root", type=Path, default=Path.cwd())
+    eval_cand.add_argument("--protocol", required=True)
+    eval_cand.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(TAIPEI).date())
+    eval_cand.add_argument("--screening-years", type=int, default=1)
+    eval_cand.add_argument("--recent-years", type=int, default=1)
+    eval_cand.add_argument("--limit", type=int)
+    eval_cand.add_argument("--num-trials", type=int)
+    eval_cand.add_argument("--record-trial", action="store_true")
+    eval_cand.add_argument("--output", type=Path)
     for name in ("predict-v2", "summarize-v2", "register-comparison"):
         command = forward_commands.add_parser(name)
         command.add_argument("--root", type=Path, default=Path.cwd())
@@ -117,7 +130,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except SystemExit as error:
         return cast(int, error.code)
     rolling_experiment = args.command == "experiments" and args.experiment_command in (
-        "walk-forward", "verify-entry"
+        "walk-forward", "verify-entry", "evaluate-candidate"
     )
     rolling_forward = args.command == "forward" and args.forward_command in (
         "predict-v2", "summarize-v2", "register-comparison"
@@ -179,7 +192,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 def _run_rolling(args: argparse.Namespace) -> int:
     from lottery_ml.data.validation import validate_dataset
-    from lottery_ml.experiments.rolling import RollingProtocol, replay, verify_entry
+    from lottery_ml.experiments.candidates import evaluate_candidate, load_protocol
+    from lottery_ml.experiments.rolling import replay, verify_entry
     from lottery_ml.forward.comparison import (
         forward_report,
         publish_methods,
@@ -198,10 +212,36 @@ def _run_rolling(args: argparse.Namespace) -> int:
         draws = load_canonical(root / "data/processed/power-lottery.json")
         validate_dataset(draws, previous=[], corrections=[])
         if args.command == "experiments":
-            report = replay(root, draws, args.as_of, args.limit)
-            output = args.output or Path("artifacts/experiments/walk-forward-v2.json")
-            write_json_artifact(root / output, report)
-            print(f"{len(report['rows'])} draws: {output}")
+            if args.experiment_command == "evaluate-candidate":
+                report = evaluate_candidate(
+                    root,
+                    draws,
+                    args.protocol,
+                    args.as_of,
+                    screening_years=args.screening_years,
+                    recent_years=args.recent_years,
+                    limit=args.limit,
+                    num_trials=args.num_trials,
+                    record_trial=bool(args.record_trial),
+                )
+                output = args.output or Path(f"artifacts/research/{args.protocol}.json")
+                write_json_artifact(root / output, report)
+                print(
+                    json.dumps(
+                        {
+                            "output": str(output),
+                            "protocol": args.protocol,
+                            "qualified": report["qualified"],
+                        },
+                        ensure_ascii=False,
+                        sort_keys=True,
+                    )
+                )
+            else:
+                report = replay(root, draws, args.as_of, args.limit)
+                output = args.output or Path("artifacts/experiments/walk-forward-v2.json")
+                write_json_artifact(root / output, report)
+                print(f"{len(report['rows'])} draws: {output}")
         else:
             if args.forward_command == "register-comparison":
                 print(register_plan(root, args.id, args.area, args.metric, args.incumbent,
@@ -213,7 +253,7 @@ def _run_rolling(args: argparse.Namespace) -> int:
                 config = json.loads(config_path.read_bytes())
                 versions = [args.protocol] if args.protocol else config["parallel_protocols"]
                 for version in versions:
-                    print(version, register_prediction(root, draws, RollingProtocol(root, version)))
+                    print(version, register_prediction(root, draws, load_protocol(root, version)))
                 publish_methods(root, draws, config["published"])
             forward_report(root, draws)
     except (ValueError, OSError, ArtifactError) as error:

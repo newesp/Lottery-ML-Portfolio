@@ -10,6 +10,7 @@ from datetime import date, datetime
 from pathlib import Path
 from statistics import mean
 from tempfile import NamedTemporaryFile
+from typing import TYPE_CHECKING
 
 import numpy as np
 
@@ -28,6 +29,9 @@ from lottery_ml.experiments.rolling import (
 from lottery_ml.forward.ledger import get_environment, get_git_commit, load_ledger_entries
 from lottery_ml.forward.predict import scoring_code_hash
 from lottery_ml.forward.schedule import TAIPEI, next_draw_date, prediction_deadline
+
+if TYPE_CHECKING:
+    from lottery_ml.experiments.candidates import CandidateProtocol
 
 
 def publish_once(path: Path, record: Record) -> bool:
@@ -68,7 +72,33 @@ def record_missed_deadline(folder: Path, version: str, target: date, cutoff: str
     return "skipped_late"
 
 
-def register_prediction(root: Path, draws: list[DrawRecord], protocol: RollingProtocol) -> str:
+def _producer_environment(
+    root: Path,
+    version: str,
+    identity: dict[str, str],
+    fallback: dict[str, str],
+) -> dict[str, str]:
+    if version == "forward-v1":
+        ledger_path = root / "artifacts/forward/ledger.jsonl"
+        if ledger_path.exists():
+            for entry in reversed(load_ledger_entries(ledger_path)):
+                env = entry.get("environment")
+                if entry.get("code_sha256") == identity["code_sha256"] and isinstance(env, dict):
+                    return {str(k): str(v) for k, v in env.items()}
+        return fallback
+    entries_dir = root / "artifacts/forward/v2/entries" / version
+    if entries_dir.exists():
+        for path in reversed(sorted(entries_dir.glob("*.json"))):
+            entry = json.loads(path.read_bytes())
+            env = entry.get("environment")
+            if all(entry.get(k) == v for k, v in identity.items()) and isinstance(env, dict):
+                return {str(k): str(v) for k, v in env.items()}
+    return fallback
+
+
+def register_prediction(
+    root: Path, draws: list[DrawRecord], protocol: RollingProtocol | CandidateProtocol
+) -> str:
     target = next_draw_date(draws[-1].draw_date)
     folder = root / "artifacts/forward/v2"
     path = folder / "entries" / protocol.version / f"{target}.json"
@@ -155,11 +185,17 @@ def register_plan(
                 ),
                 "feature_config_sha256": digest((root / "configs/features/v1.json").read_bytes()),
             }
-            environments[version] = get_environment()
+            environments[version] = _producer_environment(
+                root, version, identities[version], get_environment()
+            )
         else:
-            protocol = RollingProtocol(root, version)
+            from lottery_ml.experiments.candidates import load_protocol
+
+            protocol = load_protocol(root, version)
             identities[version] = protocol.identity
-            environments[version] = protocol.environment
+            environments[version] = _producer_environment(
+                root, version, protocol.identity, protocol.environment
+            )
         if previous_identity is not None and previous_identity != identities[version]:
             raise ValueError("different predictor revisions must use distinct protocol IDs")
     if now >= prediction_deadline(first):
@@ -346,8 +382,12 @@ def forward_report(root: Path, draws: list[DrawRecord]) -> Record:
         else:
             status = "resolved"
         target_date = date.fromisoformat(e["target"])
-        window_start = years_before(target_date, 8)
-        history = [d for d in draws if window_start <= d.draw_date < target_date]
+        training_years = e.get("definition", {}).get("protocol", {}).get("training_years", 8)
+        if training_years == "all":
+            history = [d for d in draws if d.draw_date < target_date]
+        else:
+            window_start = years_before(target_date, int(training_years))
+            history = [d for d in draws if window_start <= d.draw_date < target_date]
         input_changed = (
             digest(serialize_draws(history)) != e["input_sha256"] if "input_sha256" in e else None
         )

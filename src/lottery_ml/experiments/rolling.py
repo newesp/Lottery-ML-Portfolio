@@ -290,7 +290,9 @@ def replay_metrics(rows: list[Record]) -> Record:
 
 
 def verify_entry(root: Path, draws: list[DrawRecord], record: Record) -> None:
-    protocol = RollingProtocol(root, record["version"])
+    from lottery_ml.experiments.candidates import load_protocol
+
+    protocol = load_protocol(root, record["version"])
     target = date.fromisoformat(record["target"])
     history = protocol.window(draws, target)
     if any(record.get(k) != v for k, v in protocol.identity.items()):
