@@ -1,7 +1,7 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-08",
   "code_sha256": "a09bb9f01e31b882c01748fcb350a56c1f4cc0de334b639a56bb9f85b9cf7d0c",
-  "data_through": "2026-12-03",
+  "data_through": "2026-12-07",
   "eligible": 105,
   "environment": {
     "lightgbm": "4.7.0",
@@ -17,31 +17,40 @@
     "area1": {
       "hits": {
         "forward-v1/historical_frequency": 0.9904761904761905,
+        "forward-v1/mixed": 0.9904761904761905,
         "forward-v1/model": 0.8476190476190476,
-        "rolling-v2/historical_frequency": 1.0571428571428572,
-        "rolling-v2/mixed": 0.9523809523809523,
-        "rolling-v2/model": 1.0380952380952382
+        "rolling-v2/historical_frequency": 1.0666666666666667,
+        "rolling-v2/mixed": 0.9714285714285714,
+        "rolling-v2/model": 1.0285714285714285
       },
       "mixed_differences": {
         "forward-v1/historical_frequency": {
           "confidence_level": 0.95,
-          "estimate": -0.0380952380952381,
-          "lower": -0.24761904761904763,
+          "estimate": -0.01904761904761905,
+          "lower": -0.22857142857142856,
           "resamples": 10000,
           "seed": 2026,
-          "upper": 0.17142857142857143
+          "upper": 0.19047619047619047
+        },
+        "forward-v1/mixed": {
+          "confidence_level": 0.95,
+          "estimate": -0.01904761904761905,
+          "lower": -0.23809523809523808,
+          "resamples": 10000,
+          "seed": 2026,
+          "upper": 0.2
         },
         "forward-v1/model": {
           "confidence_level": 0.95,
-          "estimate": 0.10476190476190476,
-          "lower": -0.10476190476190476,
+          "estimate": 0.12380952380952381,
+          "lower": -0.09523809523809523,
           "resamples": 10000,
           "seed": 2026,
-          "upper": 0.3238095238095238
+          "upper": 0.34285714285714286
         },
         "rolling-v2/historical_frequency": {
           "confidence_level": 0.95,
-          "estimate": -0.10476190476190476,
+          "estimate": -0.09523809523809523,
           "lower": -0.2857142857142857,
           "resamples": 10000,
           "seed": 2026,
@@ -49,33 +58,33 @@
         },
         "rolling-v2/model": {
           "confidence_level": 0.95,
-          "estimate": -0.08571428571428572,
-          "lower": -0.26666666666666666,
+          "estimate": -0.05714285714285714,
+          "lower": -0.23809523809523808,
           "resamples": 10000,
           "seed": 2026,
-          "upper": 0.09523809523809523
+          "upper": 0.13333333333333333
         }
       },
       "probabilities": {
         "adjusted": {
           "bins": [
             {
-              "count": 170,
-              "draw_count": 89,
-              "sum": 15.148866047099943,
+              "count": 168,
+              "draw_count": 88,
+              "sum": 14.970788198689762,
               "wins": 24
             },
             {
-              "count": 3297,
+              "count": 3299,
               "draw_count": 105,
-              "sum": 499.12448494827225,
-              "wins": 514
+              "sum": 499.36911025479816,
+              "wins": 515
             },
             {
               "count": 522,
               "draw_count": 105,
-              "sum": 115.4236298272249,
-              "wins": 92
+              "sum": 115.35708236910912,
+              "wins": 91
             },
             {
               "count": 1,
@@ -120,27 +129,27 @@
               "wins": 0
             }
           ],
-          "brier": 0.13451189780796174
+          "brier": 0.13456894876798073
         },
         "raw": {
           "bins": [
             {
-              "count": 80,
-              "draw_count": 58,
-              "sum": 7.208863790961601,
+              "count": 78,
+              "draw_count": 57,
+              "sum": 7.02557305067766,
               "wins": 9
             },
             {
-              "count": 3185,
+              "count": 3183,
               "draw_count": 105,
-              "sum": 496.57391611749426,
-              "wins": 511
+              "sum": 496.30029878516046,
+              "wins": 512
             },
             {
-              "count": 722,
+              "count": 726,
               "draw_count": 105,
-              "sum": 161.1355808786559,
-              "wins": 109
+              "sum": 161.93211947759676,
+              "wins": 108
             },
             {
               "count": 3,
@@ -185,7 +194,7 @@
               "wins": 0
             }
           ],
-          "brier": 0.13461855975087014
+          "brier": 0.13467681521074681
         },
         "uniform": {
           "bins": [
@@ -257,20 +266,29 @@
     },
     "area2": {
       "hits": {
-        "forward-v1/historical_frequency": 0.1523809523809524,
+        "forward-v1/historical_frequency": 0.1619047619047619,
+        "forward-v1/mixed": 0.12380952380952381,
         "forward-v1/model": 0.09523809523809523,
-        "rolling-v2/historical_frequency": 0.1523809523809524,
+        "rolling-v2/historical_frequency": 0.1619047619047619,
         "rolling-v2/mixed": 0.10476190476190476,
         "rolling-v2/model": 0.08571428571428572
       },
       "mixed_differences": {
         "forward-v1/historical_frequency": {
           "confidence_level": 0.95,
-          "estimate": -0.047619047619047616,
-          "lower": -0.09523809523809523,
+          "estimate": -0.05714285714285714,
+          "lower": -0.11428571428571428,
           "resamples": 10000,
           "seed": 2026,
-          "upper": 0.0
+          "upper": -0.009523809523809525
+        },
+        "forward-v1/mixed": {
+          "confidence_level": 0.95,
+          "estimate": -0.01904761904761905,
+          "lower": -0.06666666666666667,
+          "resamples": 10000,
+          "seed": 2026,
+          "upper": 0.02857142857142857
         },
         "forward-v1/model": {
           "confidence_level": 0.95,
@@ -282,11 +300,11 @@
         },
         "rolling-v2/historical_frequency": {
           "confidence_level": 0.95,
-          "estimate": -0.047619047619047616,
-          "lower": -0.09523809523809523,
+          "estimate": -0.05714285714285714,
+          "lower": -0.11428571428571428,
           "resamples": 10000,
           "seed": 2026,
-          "upper": 0.0
+          "upper": -0.009523809523809525
         },
         "rolling-v2/model": {
           "confidence_level": 0.95,
@@ -301,21 +319,21 @@
         "adjusted": {
           "bins": [
             {
-              "count": 188,
+              "count": 189,
               "draw_count": 99,
-              "sum": 16.058113045392947,
-              "wins": 33
+              "sum": 16.090579471952744,
+              "wins": 32
             },
             {
-              "count": 639,
+              "count": 637,
               "draw_count": 105,
-              "sum": 86.17394948975925,
-              "wins": 71
+              "sum": 85.9395417822499,
+              "wins": 72
             },
             {
-              "count": 13,
-              "draw_count": 13,
-              "sum": 2.7679374648478023,
+              "count": 14,
+              "draw_count": 14,
+              "sum": 2.969878745797373,
               "wins": 1
             },
             {
@@ -361,26 +379,26 @@
               "wins": 0
             }
           ],
-          "brier": 0.11212880850198105
+          "brier": 0.11201933140160414
         },
         "raw": {
           "bins": [
             {
-              "count": 73,
-              "draw_count": 59,
-              "sum": 6.514235267694557,
+              "count": 76,
+              "draw_count": 60,
+              "sum": 6.749506209423975,
               "wins": 9
             },
             {
-              "count": 732,
+              "count": 728,
               "draw_count": 105,
-              "sum": 104.80949036431342,
+              "sum": 104.24279031542288,
               "wins": 92
             },
             {
-              "count": 34,
-              "draw_count": 33,
-              "sum": 7.3730670884137135,
+              "count": 35,
+              "draw_count": 34,
+              "sum": 7.585642287724443,
               "wins": 4
             },
             {
@@ -426,7 +444,7 @@
               "wins": 0
             }
           ],
-          "brier": 0.11247422976384752
+          "brier": 0.11235964129807491
         },
         "uniform": {
           "bins": [
@@ -503,296 +521,6 @@
     {
       "actual": {
         "area1": [
-          3,
-          6,
-          7,
-          10,
-          29,
-          33
-        ],
-        "area2": 1,
-        "draw_date": "2025-12-04",
-        "draw_id": "2025-12-04"
-      },
-      "hits": {
-        "forward-v1": {
-          "area1": {
-            "historical_frequency": 1,
-            "model": 0
-          },
-          "area2": {
-            "historical_frequency": 0,
-            "model": 0
-          }
-        },
-        "rolling-v2": {
-          "area1": {
-            "historical_frequency": 1,
-            "mixed": 0,
-            "model": 2
-          },
-          "area2": {
-            "historical_frequency": 0,
-            "mixed": 0,
-            "model": 0
-          }
-        }
-      },
-      "predictions": {
-        "forward-v1": {
-          "areas": {
-            "area1": {
-              "picks": {
-                "historical_frequency": [
-                  3,
-                  4,
-                  14,
-                  15,
-                  24,
-                  38
-                ],
-                "model": [
-                  16,
-                  17,
-                  19,
-                  20,
-                  32,
-                  35
-                ]
-              },
-              "scores": {
-                "raw": [
-                  0.1656697490808368,
-                  0.17505400308762006,
-                  0.18889496051681973,
-                  0.10428128818311856,
-                  0.1484896608645061,
-                  0.16237905135602224,
-                  0.17055469356496153,
-                  0.1664751635484514,
-                  0.13765722755049645,
-                  0.16766428816775436,
-                  0.13098538056885364,
-                  0.15382695795584667,
-                  0.1651854255273744,
-                  0.13189065155383162,
-                  0.1433379339263681,
-                  0.20347786853581504,
-                  0.21437115770767937,
-                  0.1590288706817916,
-                  0.18939008933058574,
-                  0.19188008193622874,
-                  0.153218155345903,
-                  0.1569260134707888,
-                  0.08993426720933141,
-                  0.11385365722410652,
-                  0.15955243095512814,
-                  0.18067150597888956,
-                  0.14739094920583334,
-                  0.15479427382875705,
-                  0.15864765976272874,
-                  0.1819520667440464,
-                  0.13246060597930023,
-                  0.19256979529923224,
-                  0.18912475792410913,
-                  0.16834563980645711,
-                  0.21388645119156577,
-                  0.1531825787830858,
-                  0.1682008457102008,
-                  0.17865807686523405
-                ]
-              }
-            },
-            "area2": {
-              "picks": {
-                "historical_frequency": [
-                  2
-                ],
-                "model": [
-                  4
-                ]
-              },
-              "scores": {
-                "raw": [
-                  0.09976396707167708,
-                  0.15610140729563568,
-                  0.17772558228302038,
-                  0.18749506555583717,
-                  0.172926355662266,
-                  0.10961046173621053,
-                  0.14583803988800734,
-                  0.1635184706825451
-                ]
-              }
-            }
-          },
-          "input_sha256": "6ff20b9ad5616cdeeb2a41d05a7e49d5b7fffd1c6b8c05fe99b30e1ed85153a8",
-          "target": "2025-12-04",
-          "train_count": 1863,
-          "train_first": "2008-01-24",
-          "train_last": "2025-12-01",
-          "version": "forward-v1"
-        },
-        "rolling-v2": {
-          "areas": {
-            "area1": {
-              "picks": {
-                "historical_frequency": [
-                  3,
-                  17,
-                  19,
-                  24,
-                  31,
-                  38
-                ],
-                "mixed": [
-                  17,
-                  20,
-                  25,
-                  26,
-                  31,
-                  38
-                ],
-                "model": [
-                  7,
-                  17,
-                  26,
-                  30,
-                  33,
-                  35
-                ]
-              },
-              "scores": {
-                "adjusted": [
-                  0.17506941142904686,
-                  0.12478892046251067,
-                  0.13321189682797352,
-                  0.10364944900970317,
-                  0.18388197064592615,
-                  0.12715549531533282,
-                  0.20016977703283403,
-                  0.15270616960243766,
-                  0.1374333363042043,
-                  0.16394791887407695,
-                  0.15343654274291002,
-                  0.1438184253517405,
-                  0.17923894710284607,
-                  0.11142335224341562,
-                  0.11750655801547448,
-                  0.15058273753474252,
-                  0.19711783082995532,
-                  0.14074722680715196,
-                  0.15232681812023086,
-                  0.1594803513168869,
-                  0.11881452210439432,
-                  0.1176614048451204,
-                  0.08069172088177337,
-                  0.09738612752840661,
-                  0.1740046089751273,
-                  0.22636499987209152,
-                  0.155496049351541,
-                  0.1834148955727828,
-                  0.14902625523049998,
-                  0.22344784578712423,
-                  0.17440511898124966,
-                  0.18086297242064037,
-                  0.24855560182355615,
-                  0.15205239551430833,
-                  0.2150190882277241,
-                  0.13620126315185693,
-                  0.16449072658169053,
-                  0.1944112675807127
-                ],
-                "raw": [
-                  0.17767585736592748,
-                  0.12739536639939128,
-                  0.13581834276485413,
-                  0.10625589494658379,
-                  0.18648841658280677,
-                  0.12976194125221344,
-                  0.20277622296971465,
-                  0.15531261553931827,
-                  0.1400397822410849,
-                  0.16655436481095756,
-                  0.15604298867979063,
-                  0.1464248712886211,
-                  0.1818453930397267,
-                  0.11402979818029624,
-                  0.1201130039523551,
-                  0.15318918347162314,
-                  0.19972427676683593,
-                  0.14335367274403257,
-                  0.15493326405711147,
-                  0.1620867972537675,
-                  0.12142096804127493,
-                  0.12026785078200102,
-                  0.08329816681865398,
-                  0.09999257346528723,
-                  0.1766110549120079,
-                  0.22897144580897213,
-                  0.1581024952884216,
-                  0.1860213415096634,
-                  0.1516327011673806,
-                  0.22605429172400485,
-                  0.17701156491813028,
-                  0.18346941835752098,
-                  0.25116204776043677,
-                  0.15465884145118894,
-                  0.2176255341646047,
-                  0.13880770908873755,
-                  0.16709717251857115,
-                  0.1970177135175933
-                ]
-              }
-            },
-            "area2": {
-              "picks": {
-                "historical_frequency": [
-                  2
-                ],
-                "mixed": [
-                  4
-                ],
-                "model": [
-                  4
-                ]
-              },
-              "scores": {
-                "adjusted": [
-                  0.09546055572950327,
-                  0.15170043340038958,
-                  0.10054137705701666,
-                  0.17199316547987753,
-                  0.14672992293954845,
-                  0.07544220435664485,
-                  0.10553593183526755,
-                  0.15259640920175235
-                ],
-                "raw": [
-                  0.12095121257196512,
-                  0.17719109024285143,
-                  0.1260320338994785,
-                  0.19748382232233938,
-                  0.1722205797820103,
-                  0.1009328611991067,
-                  0.1310265886777294,
-                  0.1780870660442142
-                ]
-              }
-            }
-          },
-          "input_sha256": "abb379bf4fff3794baaea596e9676463d7a0824b4f5a6e56686fc2c39d5bcd63",
-          "target": "2025-12-04",
-          "train_count": 834,
-          "train_first": "2017-12-04",
-          "train_last": "2025-12-01",
-          "version": "rolling-v2"
-        }
-      }
-    },
-    {
-      "actual": {
-        "area1": [
           5,
           14,
           15,
@@ -808,10 +536,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -839,6 +569,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  7,
+                  10,
+                  15,
+                  26,
                   38
                 ],
                 "model": [
@@ -896,6 +634,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -1098,10 +839,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -1129,6 +872,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  7,
+                  8,
+                  20,
+                  22,
                   38
                 ],
                 "model": [
@@ -1186,6 +937,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -1388,10 +1142,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -1419,6 +1175,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  7,
+                  8,
+                  10,
+                  22,
                   38
                 ],
                 "model": [
@@ -1477,6 +1241,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  3
                 ],
                 "model": [
                   3
@@ -1678,10 +1445,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -1709,6 +1478,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  3,
+                  4,
+                  24,
+                  27,
                   38
                 ],
                 "model": [
@@ -1767,6 +1544,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  3
                 ],
                 "model": [
                   3
@@ -1968,10 +1748,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -2000,6 +1782,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  14,
+                  24,
+                  29,
+                  37
                 ],
                 "model": [
                   1,
@@ -2057,6 +1847,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -2258,10 +2051,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -2288,6 +2083,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  15,
+                  16,
                   24,
                   38
                 ],
@@ -2346,6 +2149,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -2548,10 +2354,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 4
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -2579,6 +2387,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  11,
+                  22,
+                  37,
                   38
                 ],
                 "model": [
@@ -2636,6 +2452,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -2838,10 +2657,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -2869,6 +2690,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  16,
+                  22,
+                  26,
+                  29,
                   38
                 ],
                 "model": [
@@ -2926,6 +2755,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -3128,10 +2960,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -3159,6 +2993,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  20,
+                  36,
+                  37,
                   38
                 ],
                 "model": [
@@ -3216,6 +3058,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -3418,10 +3263,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -3448,6 +3295,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  6,
+                  10,
+                  19,
+                  22,
                   24,
                   38
                 ],
@@ -3506,6 +3361,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -3708,10 +3566,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -3739,6 +3599,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  7,
+                  10,
+                  14,
                   38
                 ],
                 "model": [
@@ -3796,6 +3664,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -3998,10 +3869,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -4028,6 +3901,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  7,
+                  10,
+                  17,
                   24,
                   38
                 ],
@@ -4086,6 +3967,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -4288,10 +4172,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -4320,6 +4206,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  14,
+                  22,
+                  24,
+                  37
                 ],
                 "model": [
                   7,
@@ -4376,6 +4270,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -4578,10 +4475,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -4610,6 +4509,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  10,
+                  16,
+                  22,
+                  26
                 ],
                 "model": [
                   5,
@@ -4666,6 +4573,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -4868,10 +4778,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -4900,6 +4812,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  8,
+                  10,
+                  14,
+                  22
                 ],
                 "model": [
                   9,
@@ -4956,6 +4876,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -5158,10 +5081,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -5190,6 +5115,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  8,
+                  10,
+                  14,
+                  22,
+                  37
                 ],
                 "model": [
                   2,
@@ -5246,6 +5179,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -5448,10 +5384,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -5479,6 +5417,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  8,
+                  22,
+                  37,
                   38
                 ],
                 "model": [
@@ -5536,6 +5482,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -5738,10 +5687,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -5770,6 +5721,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  15,
+                  27,
+                  29,
+                  37
                 ],
                 "model": [
                   5,
@@ -5826,6 +5785,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -6028,10 +5990,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -6059,6 +6023,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  11,
+                  15,
+                  19,
                   38
                 ],
                 "model": [
@@ -6116,6 +6088,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -6318,10 +6293,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 3,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -6349,6 +6326,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  7,
+                  10,
+                  22,
                   38
                 ],
                 "model": [
@@ -6406,6 +6391,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -6608,10 +6596,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -6639,6 +6629,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  10,
+                  15,
+                  37,
                   38
                 ],
                 "model": [
@@ -6696,6 +6694,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -6898,10 +6899,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -6929,6 +6932,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  19,
+                  22,
+                  25,
+                  37,
                   38
                 ],
                 "model": [
@@ -6986,6 +6997,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -7188,10 +7202,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -7219,6 +7235,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  6,
+                  8,
+                  22,
+                  25,
                   38
                 ],
                 "model": [
@@ -7277,6 +7301,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -7478,10 +7505,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 0,
             "model": 2
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -7510,6 +7539,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  7,
+                  14,
+                  24,
+                  25
                 ],
                 "model": [
                   1,
@@ -7566,6 +7603,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -7768,10 +7808,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -7798,6 +7840,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  14,
+                  20,
                   24,
                   38
                 ],
@@ -7856,6 +7906,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -8058,10 +8111,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -8088,6 +8143,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  7,
+                  16,
                   24,
                   38
                 ],
@@ -8147,6 +8210,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -8348,10 +8414,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -8380,6 +8448,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  7,
+                  16,
+                  24,
+                  25
                 ],
                 "model": [
                   4,
@@ -8436,6 +8512,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -8638,10 +8717,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           }
         },
@@ -8669,6 +8750,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  7,
+                  24,
+                  25,
                   38
                 ],
                 "model": [
@@ -8727,6 +8816,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   8
@@ -8928,10 +9020,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -8960,6 +9054,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  15,
+                  16,
+                  24,
+                  26
                 ],
                 "model": [
                   16,
@@ -9016,6 +9118,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -9218,10 +9323,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -9250,6 +9357,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  10,
+                  16,
+                  17,
+                  22,
+                  24
                 ],
                 "model": [
                   9,
@@ -9306,6 +9421,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -9508,10 +9626,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -9539,6 +9659,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  8,
+                  17,
+                  19,
+                  25,
                   38
                 ],
                 "model": [
@@ -9596,6 +9724,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -9798,10 +9929,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -9829,6 +9962,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  8,
+                  16,
+                  24,
+                  25,
                   38
                 ],
                 "model": [
@@ -9886,6 +10027,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -10088,10 +10232,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -10119,6 +10265,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  16,
+                  22,
+                  25,
                   38
                 ],
                 "model": [
@@ -10177,6 +10331,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -10378,10 +10535,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -10408,6 +10567,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  14,
+                  19,
                   24,
                   38
                 ],
@@ -10466,6 +10633,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -10668,10 +10838,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -10700,6 +10872,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  15,
+                  16,
+                  17,
+                  19,
+                  20
                 ],
                 "model": [
                   12,
@@ -10756,6 +10936,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -10958,10 +11141,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -10989,6 +11174,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  15,
+                  19,
+                  20,
                   38
                 ],
                 "model": [
@@ -11046,6 +11239,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -11248,10 +11444,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -11279,6 +11477,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  6,
+                  10,
+                  14,
+                  20,
                   38
                 ],
                 "model": [
@@ -11337,6 +11543,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  3
                 ],
                 "model": [
                   3
@@ -11538,10 +11747,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -11570,6 +11781,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  11,
+                  14,
+                  20,
+                  24,
+                  25,
+                  26
                 ],
                 "model": [
                   11,
@@ -11626,6 +11845,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -11828,10 +12050,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -11859,6 +12083,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  10,
+                  14,
+                  16,
+                  24,
+                  29,
                   38
                 ],
                 "model": [
@@ -11916,6 +12148,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -12118,10 +12353,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -12150,6 +12387,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  10,
+                  20,
+                  24,
+                  29
                 ],
                 "model": [
                   1,
@@ -12206,6 +12451,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -12408,10 +12656,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -12439,6 +12689,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  8,
+                  14,
+                  15,
                   38
                 ],
                 "model": [
@@ -12496,6 +12754,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -12698,10 +12959,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -12729,6 +12992,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  14,
+                  26,
+                  37,
                   38
                 ],
                 "model": [
@@ -12786,6 +13057,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -12988,10 +13262,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -13019,6 +13295,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  11,
+                  26,
+                  27,
+                  29,
+                  37,
                   38
                 ],
                 "model": [
@@ -13076,6 +13360,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -13278,10 +13565,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 5,
+            "mixed": 3,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -13309,6 +13598,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  14,
+                  20,
+                  26,
                   38
                 ],
                 "model": [
@@ -13366,6 +13663,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -13568,10 +13868,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -13599,6 +13901,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  14,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -13656,6 +13966,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -13858,10 +14171,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -13889,6 +14204,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  7,
+                  14,
+                  26,
                   38
                 ],
                 "model": [
@@ -13946,6 +14269,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -14148,10 +14474,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -14179,6 +14507,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  6,
+                  15,
+                  25,
                   38
                 ],
                 "model": [
@@ -14236,6 +14572,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -14438,10 +14777,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -14469,6 +14810,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  7,
+                  19,
+                  26,
                   38
                 ],
                 "model": [
@@ -14526,6 +14875,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -14728,10 +15080,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -14759,6 +15113,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  22,
+                  26,
+                  37,
                   38
                 ],
                 "model": [
@@ -14816,6 +15178,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -15018,10 +15383,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -15048,6 +15415,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  10,
+                  14,
                   24,
                   38
                 ],
@@ -15106,6 +15481,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -15308,10 +15686,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 3,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -15339,6 +15719,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  10,
+                  14,
+                  22,
                   38
                 ],
                 "model": [
@@ -15396,6 +15784,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -15598,10 +15989,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -15629,6 +16022,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  15,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -15686,6 +16087,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -15888,10 +16292,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           }
         },
@@ -15919,6 +16325,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  10,
+                  14,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -15976,6 +16390,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -16178,10 +16595,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -16209,6 +16628,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  4,
+                  10,
+                  14,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -16266,6 +16693,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -16468,10 +16898,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -16499,6 +16931,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  10,
+                  14,
+                  15,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -16556,6 +16996,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -16758,10 +17201,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -16788,6 +17233,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  8,
+                  10,
+                  14,
+                  16,
                   24,
                   38
                 ],
@@ -16846,6 +17299,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -17048,10 +17504,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -17079,6 +17537,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  14,
+                  15,
+                  16,
+                  24,
+                  29,
                   38
                 ],
                 "model": [
@@ -17136,6 +17602,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -17338,10 +17807,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -17369,6 +17840,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  14,
+                  16,
+                  24,
+                  29,
                   38
                 ],
                 "model": [
@@ -17426,6 +17905,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -17628,10 +18110,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -17659,6 +18143,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  3,
+                  4,
+                  14,
+                  16,
                   38
                 ],
                 "model": [
@@ -17716,6 +18208,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -17918,10 +18413,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -17948,6 +18445,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  14,
+                  19,
+                  22,
                   24,
                   38
                 ],
@@ -18006,6 +18511,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -18208,10 +18716,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 3,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -18239,6 +18749,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  8,
+                  24,
+                  37,
                   38
                 ],
                 "model": [
@@ -18296,6 +18814,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -18498,10 +19019,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 3,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -18529,6 +19052,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  15,
+                  22,
+                  24,
+                  26,
+                  29,
                   38
                 ],
                 "model": [
@@ -18586,6 +19117,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -18788,10 +19322,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 3,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -18819,6 +19355,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  8,
+                  15,
+                  24,
+                  26,
+                  29,
                   38
                 ],
                 "model": [
@@ -18876,6 +19420,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -19078,10 +19625,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -19109,6 +19658,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  10,
+                  15,
+                  24,
+                  26,
+                  37,
                   38
                 ],
                 "model": [
@@ -19167,6 +19724,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -19368,10 +19928,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -19398,6 +19960,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  10,
+                  15,
+                  16,
+                  22,
                   24,
                   38
                 ],
@@ -19456,6 +20026,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -19658,10 +20231,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -19688,6 +20263,14 @@
                   4,
                   14,
                   15,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  15,
+                  16,
+                  17,
                   24,
                   38
                 ],
@@ -19747,6 +20330,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -19948,10 +20534,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -19979,6 +20567,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  16,
+                  24,
+                  29,
                   38
                 ],
                 "model": [
@@ -20037,6 +20633,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -20238,10 +20837,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -20269,6 +20870,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  7,
+                  15,
+                  16,
+                  24,
+                  25,
                   38
                 ],
                 "model": [
@@ -20327,6 +20936,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   4
@@ -20528,10 +21140,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           }
         },
@@ -20560,6 +21174,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  10,
+                  15,
+                  19,
+                  24
                 ],
                 "model": [
                   5,
@@ -20616,6 +21238,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -20818,10 +21443,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -20850,6 +21477,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  15,
+                  16,
+                  22,
+                  24,
+                  26
                 ],
                 "model": [
                   5,
@@ -20907,6 +21542,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   7
@@ -21108,10 +21746,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           }
         },
@@ -21140,6 +21780,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  6,
+                  14,
+                  15,
+                  16,
+                  19,
+                  24
                 ],
                 "model": [
                   6,
@@ -21196,6 +21844,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -21398,10 +22049,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -21430,6 +22083,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  14,
+                  15,
+                  22,
+                  24,
+                  25,
+                  29
                 ],
                 "model": [
                   11,
@@ -21487,6 +22148,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   3
@@ -21688,10 +22352,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -21720,6 +22386,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  7,
+                  15,
+                  26,
+                  29
                 ],
                 "model": [
                   6,
@@ -21776,6 +22450,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -21978,10 +22655,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -22009,6 +22688,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  16,
+                  19,
+                  26,
                   38
                 ],
                 "model": [
@@ -22066,6 +22753,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -22268,10 +22958,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -22300,6 +22992,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  11,
+                  16,
+                  22,
+                  26
                 ],
                 "model": [
                   3,
@@ -22357,6 +23057,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -22558,10 +23261,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -22590,6 +23295,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  6,
+                  14,
+                  15,
+                  22,
+                  29
                 ],
                 "model": [
                   1,
@@ -22647,6 +23360,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   7
@@ -22848,10 +23564,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -22880,6 +23598,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  7,
+                  11,
+                  24,
+                  29
                 ],
                 "model": [
                   6,
@@ -22937,6 +23663,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -23138,10 +23867,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -23170,6 +23901,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  11,
+                  17,
+                  22,
+                  24
                 ],
                 "model": [
                   6,
@@ -23227,6 +23966,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -23428,10 +24170,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 3,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -23460,6 +24204,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  11,
+                  19,
+                  22,
+                  24,
+                  29
                 ],
                 "model": [
                   7,
@@ -23517,6 +24269,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -23718,10 +24473,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -23750,6 +24507,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  15,
+                  22,
+                  26,
+                  29
                 ],
                 "model": [
                   7,
@@ -23807,6 +24572,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -24008,10 +24776,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -24040,6 +24810,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  19,
+                  22,
+                  26,
+                  29
                 ],
                 "model": [
                   8,
@@ -24096,6 +24874,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -24298,10 +25079,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -24330,6 +25113,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  7,
+                  14,
+                  16,
+                  19,
+                  29
                 ],
                 "model": [
                   7,
@@ -24387,6 +25178,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -24588,10 +25382,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -24619,6 +25415,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  7,
+                  14,
+                  16,
+                  19,
+                  29,
                   38
                 ],
                 "model": [
@@ -24677,6 +25481,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -24878,10 +25685,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -24910,6 +25719,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  14,
+                  15,
+                  16,
+                  19,
+                  25
                 ],
                 "model": [
                   14,
@@ -24967,6 +25784,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   4
@@ -25168,10 +25988,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -25200,6 +26022,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  8,
+                  15,
+                  19,
+                  22
                 ],
                 "model": [
                   7,
@@ -25256,6 +26086,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -25458,10 +26291,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -25490,6 +26325,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  8,
+                  10,
+                  19,
+                  24
                 ],
                 "model": [
                   2,
@@ -25546,6 +26389,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -25748,10 +26594,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -25780,6 +26628,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  7,
+                  8,
+                  19,
+                  25
                 ],
                 "model": [
                   3,
@@ -25836,6 +26692,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -26038,10 +26897,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -26069,6 +26930,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  6,
+                  7,
+                  19,
                   38
                 ],
                 "model": [
@@ -26126,6 +26995,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -26328,10 +27200,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 3,
             "model": 2
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -26360,6 +27234,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  10,
+                  22,
+                  24,
+                  26
                 ],
                 "model": [
                   2,
@@ -26417,6 +27299,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -26618,10 +27503,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -26650,6 +27537,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  10,
+                  14,
+                  22,
+                  24
                 ],
                 "model": [
                   4,
@@ -26707,6 +27602,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -26908,10 +27806,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 3
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -26940,6 +27840,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  6,
+                  10,
+                  14,
+                  22,
+                  24,
+                  29
                 ],
                 "model": [
                   6,
@@ -26997,6 +27905,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   4
@@ -27198,10 +28109,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -27230,6 +28143,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  4,
+                  7,
+                  14,
+                  22,
+                  37
                 ],
                 "model": [
                   7,
@@ -27287,6 +28208,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  4
                 ],
                 "model": [
                   4
@@ -27488,10 +28412,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -27520,6 +28446,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  10,
+                  22,
+                  26,
+                  29
                 ],
                 "model": [
                   9,
@@ -27577,6 +28511,9 @@
               "picks": {
                 "historical_frequency": [
                   2
+                ],
+                "mixed": [
+                  5
                 ],
                 "model": [
                   5
@@ -27778,10 +28715,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -27810,6 +28749,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  8,
+                  14,
+                  19,
+                  22,
+                  29
                 ],
                 "model": [
                   9,
@@ -27866,6 +28813,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -28068,10 +29018,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -28100,6 +29052,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  4,
+                  6,
+                  11,
+                  14,
+                  26,
+                  27
                 ],
                 "model": [
                   5,
@@ -28156,6 +29116,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -28358,10 +29321,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -28389,6 +29354,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  1,
+                  4,
+                  6,
+                  16,
+                  19,
                   38
                 ],
                 "model": [
@@ -28446,6 +29419,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -28648,10 +29624,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -28679,6 +29657,14 @@
                   14,
                   15,
                   24,
+                  38
+                ],
+                "mixed": [
+                  6,
+                  11,
+                  19,
+                  24,
+                  26,
                   38
                 ],
                 "model": [
@@ -28736,6 +29722,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -28938,10 +29927,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           }
         },
@@ -28970,6 +29961,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  6,
+                  10,
+                  16,
+                  19,
+                  24
                 ],
                 "model": [
                   6,
@@ -29026,6 +30025,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -29228,10 +30230,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 1
           },
           "area2": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 1
           }
         },
@@ -29260,6 +30264,14 @@
                   15,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  7,
+                  15,
+                  16,
+                  24,
+                  35
                 ],
                 "model": [
                   3,
@@ -29316,6 +30328,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -29518,10 +30533,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 1
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -29550,6 +30567,14 @@
                   14,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  14,
+                  15,
+                  22,
+                  24
                 ],
                 "model": [
                   5,
@@ -29606,6 +30631,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -29808,10 +30836,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 2,
+            "mixed": 2,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -29840,6 +30870,14 @@
                   14,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  7,
+                  8,
+                  15,
+                  16,
+                  24
                 ],
                 "model": [
                   1,
@@ -29896,6 +30934,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -30098,10 +31139,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -30130,6 +31173,14 @@
                   14,
                   24,
                   38
+                ],
+                "mixed": [
+                  7,
+                  8,
+                  14,
+                  15,
+                  22,
+                  29
                 ],
                 "model": [
                   8,
@@ -30186,6 +31237,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -30388,10 +31442,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 1,
             "model": 0
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -30420,6 +31476,14 @@
                   14,
                   24,
                   38
+                ],
+                "mixed": [
+                  1,
+                  3,
+                  10,
+                  14,
+                  29,
+                  31
                 ],
                 "model": [
                   5,
@@ -30476,6 +31540,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -30678,10 +31745,12 @@
         "forward-v1": {
           "area1": {
             "historical_frequency": 1,
+            "mixed": 2,
             "model": 4
           },
           "area2": {
             "historical_frequency": 0,
+            "mixed": 0,
             "model": 0
           }
         },
@@ -30710,6 +31779,14 @@
                   14,
                   24,
                   38
+                ],
+                "mixed": [
+                  3,
+                  8,
+                  10,
+                  14,
+                  15,
+                  37
                 ],
                 "model": [
                   5,
@@ -30766,6 +31843,9 @@
             "area2": {
               "picks": {
                 "historical_frequency": [
+                  2
+                ],
+                "mixed": [
                   2
                 ],
                 "model": [
@@ -30949,10 +32029,313 @@
           "version": "rolling-v2"
         }
       }
+    },
+    {
+      "actual": {
+        "area1": [
+          3,
+          5,
+          15,
+          17,
+          25,
+          34
+        ],
+        "area2": 2,
+        "draw_date": "2026-12-07",
+        "draw_id": "2026-12-07"
+      },
+      "hits": {
+        "forward-v1": {
+          "area1": {
+            "historical_frequency": 1,
+            "mixed": 0,
+            "model": 0
+          },
+          "area2": {
+            "historical_frequency": 1,
+            "mixed": 1,
+            "model": 0
+          }
+        },
+        "rolling-v2": {
+          "area1": {
+            "historical_frequency": 2,
+            "mixed": 2,
+            "model": 1
+          },
+          "area2": {
+            "historical_frequency": 1,
+            "mixed": 0,
+            "model": 0
+          }
+        }
+      },
+      "predictions": {
+        "forward-v1": {
+          "areas": {
+            "area1": {
+              "picks": {
+                "historical_frequency": [
+                  3,
+                  4,
+                  7,
+                  14,
+                  24,
+                  38
+                ],
+                "mixed": [
+                  14,
+                  16,
+                  24,
+                  26,
+                  37,
+                  38
+                ],
+                "model": [
+                  10,
+                  11,
+                  16,
+                  21,
+                  26,
+                  37
+                ]
+              },
+              "scores": {
+                "raw": [
+                  0.1825971291324706,
+                  0.1636576847979027,
+                  0.16500695519688693,
+                  0.15705113713097876,
+                  0.16527903526878118,
+                  0.1466385340097113,
+                  0.09999930988679241,
+                  0.1675542963060365,
+                  0.1802875330001165,
+                  0.20040403281358013,
+                  0.19363390811059975,
+                  0.15788494618104862,
+                  0.1776140799566087,
+                  0.1763819921923507,
+                  0.15206596188674476,
+                  0.20979939821054505,
+                  0.1324846246574396,
+                  0.16482782183031594,
+                  0.15052108458485505,
+                  0.18005987491870165,
+                  0.2019737042716879,
+                  0.17689090873246274,
+                  0.16459428606832485,
+                  0.16623710428524896,
+                  0.1915066438828141,
+                  0.21509839790603777,
+                  0.1343019575165958,
+                  0.136850234632356,
+                  0.17603814335057633,
+                  0.16345865803518986,
+                  0.1518233064177225,
+                  0.1199641841929162,
+                  0.1714681097623932,
+                  0.1145779560456468,
+                  0.13764212443516918,
+                  0.16387817573156838,
+                  0.20198756530473147,
+                  0.1724590737111448
+                ]
+              }
+            },
+            "area2": {
+              "picks": {
+                "historical_frequency": [
+                  2
+                ],
+                "mixed": [
+                  2
+                ],
+                "model": [
+                  8
+                ]
+              },
+              "scores": {
+                "raw": [
+                  0.12940420617110615,
+                  0.15191775826447515,
+                  0.07128166081824876,
+                  0.12793002174252557,
+                  0.15332194645424255,
+                  0.16339942581943726,
+                  0.10456734792556137,
+                  0.18938247681464904
+                ]
+              }
+            }
+          },
+          "input_sha256": "ff481281cf052e27c0934209e01970d03d929c132c6c53b9661cceb8802366ca",
+          "target": "2026-12-07",
+          "train_count": 1968,
+          "train_first": "2008-01-24",
+          "train_last": "2026-12-03",
+          "version": "forward-v1"
+        },
+        "rolling-v2": {
+          "areas": {
+            "area1": {
+              "picks": {
+                "historical_frequency": [
+                  3,
+                  14,
+                  17,
+                  21,
+                  29,
+                  31
+                ],
+                "mixed": [
+                  17,
+                  21,
+                  25,
+                  27,
+                  29,
+                  38
+                ],
+                "model": [
+                  4,
+                  13,
+                  21,
+                  25,
+                  26,
+                  27
+                ]
+              },
+              "scores": {
+                "adjusted": [
+                  0.15696019381462248,
+                  0.19164017660078483,
+                  0.15567964549847194,
+                  0.2047048017646166,
+                  0.11477415441095934,
+                  0.1292073786262377,
+                  0.11678270909464764,
+                  0.1539675265029044,
+                  0.17654051145694263,
+                  0.18913435836741496,
+                  0.1202201392372261,
+                  0.1683020239950133,
+                  0.19755758735067702,
+                  0.16205281191033666,
+                  0.1184741259409813,
+                  0.19388934212423786,
+                  0.17289710695430052,
+                  0.14519760925219735,
+                  0.1573567851477776,
+                  0.1501035527515253,
+                  0.22913351518461347,
+                  0.13835497997075522,
+                  0.10165145982789837,
+                  0.14956018423776293,
+                  0.20083367332772503,
+                  0.20244083169266663,
+                  0.20989703265793577,
+                  0.10866897790147018,
+                  0.18494426702618166,
+                  0.16354953490125182,
+                  0.16239216326189423,
+                  0.10706975035487189,
+                  0.14599586272169823,
+                  0.14030575253483227,
+                  0.1304779617171322,
+                  0.10051672118659473,
+                  0.1696768812476936,
+                  0.17908790944514694
+                ],
+                "raw": [
+                  0.1685042851810565,
+                  0.20318426796721886,
+                  0.16722373686490596,
+                  0.21624889313105064,
+                  0.12631824577739337,
+                  0.14075146999267174,
+                  0.12832680046108166,
+                  0.16551161786933843,
+                  0.18808460282337666,
+                  0.200678449733849,
+                  0.13176423060366013,
+                  0.17984611536144732,
+                  0.20910167871711105,
+                  0.1735969032767707,
+                  0.13001821730741533,
+                  0.2054334334906719,
+                  0.18444119832073455,
+                  0.15674170061863138,
+                  0.16890087651421162,
+                  0.16164764411795932,
+                  0.2406776065510475,
+                  0.14989907133718924,
+                  0.1131955511943324,
+                  0.16110427560419696,
+                  0.21237776469415906,
+                  0.21398492305910066,
+                  0.2214411240243698,
+                  0.1202130692679042,
+                  0.1964883583926157,
+                  0.17509362626768585,
+                  0.17393625462832826,
+                  0.11861384172130592,
+                  0.15753995408813226,
+                  0.1518498439012663,
+                  0.14202205308356622,
+                  0.11206081255302876,
+                  0.18122097261412762,
+                  0.19063200081158096
+                ]
+              }
+            },
+            "area2": {
+              "picks": {
+                "historical_frequency": [
+                  2
+                ],
+                "mixed": [
+                  4
+                ],
+                "model": [
+                  8
+                ]
+              },
+              "scores": {
+                "adjusted": [
+                  0.07681039339711736,
+                  0.14643259055887117,
+                  0.05516307164107842,
+                  0.16033850135980962,
+                  0.1474284923572667,
+                  0.14048994812853985,
+                  0.0713957216077461,
+                  0.20194128094957106
+                ],
+                "raw": [
+                  0.087444311758276,
+                  0.1570665089200298,
+                  0.06579699000223706,
+                  0.17097241972096824,
+                  0.15806241071842533,
+                  0.15112386648969847,
+                  0.08202963996890474,
+                  0.21257519931072968
+                ]
+              }
+            }
+          },
+          "input_sha256": "773cfedfd06946f235ac56699b29a6aca3757a63f8a54d44843217e1f65f4467",
+          "target": "2026-12-07",
+          "train_count": 833,
+          "train_first": "2018-12-10",
+          "train_last": "2026-12-03",
+          "version": "rolling-v2"
+        }
+      }
     }
   ],
   "schema_version": 2,
   "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa",
-  "snapshot_sha256": "ff481281cf052e27c0934209e01970d03d929c132c6c53b9661cceb8802366ca",
-  "start": "2025-12-04"
+  "snapshot_sha256": "3e6f16761a3403cabbbd8a451bfce32dc574aeeb1cdfad711767999f2bf406e7",
+  "start": "2025-12-08"
 }
