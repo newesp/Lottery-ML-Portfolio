@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0.0",
+  "selection_id": "selection-lgbm-shallow",
+  "holdout_start": "2024-01-01",
+  "selection_metric": "walk_forward_screening",
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 2026,
+  "areas": {
+    "area1": {
+      "model": "lightgbm",
+      "feature_set": "frequency_gap",
+      "config_id": "lgbm-shallow-l4",
+      "parameters": {
+        "config_id": "lgbm-shallow-l4",
+        "n_estimators": 40,
+        "num_leaves": 4,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "seeds": [17, 42, 2026]
+    },
+    "area2": {
+      "model": "lightgbm",
+      "feature_set": "frequency",
+      "config_id": "lgbm-shallow-l4",
+      "parameters": {
+        "config_id": "lgbm-shallow-l4",
+        "n_estimators": 40,
+        "num_leaves": 4,
+        "learning_rate": 0.03,
+        "min_child_samples": 80
+      },
+      "seeds": [17, 42, 2026]
+    }
+  }
+}

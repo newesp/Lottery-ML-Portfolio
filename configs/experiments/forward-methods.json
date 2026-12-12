@@ -1,5 +1,5 @@
 {
-  "parallel_protocols": ["rolling-v2", "rolling-logreg-shrink"],
+  "parallel_protocols": ["rolling-v2", "rolling-logreg-shrink", "rolling-lgbm-shallow"],
   "published": {
     "area1": "forward-v1/model",
     "area2": "forward-v1/model"

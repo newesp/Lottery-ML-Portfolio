@@ -1,0 +1,236 @@
+{
+  "as_of": "2026-12-12",
+  "bonferroni_alpha": 0.0125,
+  "counts": {
+    "combined": 104,
+    "recent": 52,
+    "screening": 52,
+    "skipped": 0
+  },
+  "data_through": "2026-12-10",
+  "effective_trials": 4,
+  "environment": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.0",
+    "pandas": "2.3.3",
+    "python": "3.14.3",
+    "scikit-learn": "1.9.1"
+  },
+  "eval_start": "2025-12-12",
+  "gates": {
+    "area1": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.0125,
+          "estimate": 0.001594501743926205,
+          "lower": 0.0005939205928227618,
+          "upper": 0.002613463365509898
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.0125,
+          "estimate": 0.0015609378379823646,
+          "lower": 0.0005615842998261591,
+          "upper": 0.002605069799733481
+        },
+        "pass": true,
+        "selected_method": "rolling-lgbm-shallow/adjusted"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.21153846153846154,
+          "lower": -0.028846153846153848,
+          "upper": 0.4519230769230769
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.0125,
+          "estimate": 0.21153846153846154,
+          "lower": -0.10576923076923077,
+          "upper": 0.5192307692307693
+        },
+        "pass": false,
+        "selected_method": "rolling-lgbm-shallow/historical_frequency"
+      }
+    },
+    "area2": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.0125,
+          "estimate": 0.0020544584940632585,
+          "lower": 0.0005216791127116507,
+          "upper": 0.003541300451647818
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.0125,
+          "estimate": 0.002265003008019469,
+          "lower": 0.0005539669666231421,
+          "upper": 0.003925720574782996
+        },
+        "pass": true,
+        "selected_method": "rolling-lgbm-shallow/raw"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.057692307692307696,
+          "lower": -0.009615384615384616,
+          "upper": 0.125
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.0125,
+          "estimate": 0.057692307692307696,
+          "lower": -0.028846153846153848,
+          "upper": 0.15384615384615385
+        },
+        "pass": false,
+        "selected_method": "rolling-lgbm-shallow/historical_frequency"
+      }
+    }
+  },
+  "hypothesis": "Replacing unpruned random_forest with shallow heavily-regularized lightgbm (n_estimators=40, num_leaves=4, learning_rate=0.03, min_child_samples=80) and uniform shrinkage (area1=0.75, area2=0.80) on the 8-year rolling window reduces Brier overconfidence relative to forward-v1/raw and rolling-v2/adjusted across screening and recent splits while testing non-linear tree rankings.",
+  "identity": {
+    "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+    "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+    "protocol_sha256": "62b9569f1554f84180f22a8d3229fb73e9e562b1f331de92484767df58dc216d",
+    "selection_sha256": "47d1faf075dd36d7be2b4579273b8da29dd58e71a200c93f98054700d9ed2984"
+  },
+  "kind": "candidate_evaluation",
+  "mean_draw_seconds": 11.674269241351375,
+  "protocol_id": "rolling-lgbm-shallow",
+  "qualified": true,
+  "recent_start": "2026-06-15",
+  "schema_version": 1,
+  "skipped": [],
+  "splits": {
+    "area1": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.13299740280215847,
+          "reduction_vs_v1_raw": 0.001594501743926205,
+          "reduction_vs_v2_adjusted": 0.0015609378379823646,
+          "uniform_mean": 0.1329639889196676,
+          "v1_raw_mean": 0.13459190454608466,
+          "v2_adjusted_mean": 0.13455834064014083,
+          "vs_uniform": 3.341388249088302e-05
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 1.0865384615384615,
+          "diff_vs_v1_model": 0.21153846153846154,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.875,
+          "v2_hf_mean": 1.0865384615384615
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.13299068131072952,
+          "reduction_vs_v1_raw": 0.0016056698967292446,
+          "reduction_vs_v2_adjusted": 0.001863965660933956,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.13459635120745875,
+          "v2_adjusted_mean": 0.13485464697166344,
+          "vs_uniform": 2.669239106194101e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.9807692307692307,
+          "diff_vs_v1_model": 0.21153846153846154,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.7692307692307693,
+          "v2_hf_mean": 0.9807692307692307
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.13300412429358738,
+          "reduction_vs_v1_raw": 0.0015833335911231657,
+          "reduction_vs_v2_adjusted": 0.001257910015030773,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.13458745788471058,
+          "v2_adjusted_mean": 0.13426203430861816,
+          "vs_uniform": 4.013537391982503e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 1.1923076923076923,
+          "diff_vs_v1_model": 0.21153846153846154,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.9807692307692307,
+          "v2_hf_mean": 1.1923076923076923
+        }
+      }
+    },
+    "area2": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.10969557879712834,
+          "reduction_vs_v1_raw": 0.0020544584940632585,
+          "reduction_vs_v2_adjusted": 0.002265003008019469,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11175003729119161,
+          "v2_adjusted_mean": 0.11196058180514781,
+          "vs_uniform": 0.00032057879712833374
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 0.15384615384615385,
+          "diff_vs_v1_model": 0.057692307692307696,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.15384615384615385
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.11006083966776842,
+          "reduction_vs_v1_raw": 0.0022949559350644226,
+          "reduction_vs_v2_adjusted": 0.0027603793456827397,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11235579560283283,
+          "v2_adjusted_mean": 0.11282121901345114,
+          "vs_uniform": 0.0006858396677684037
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.17307692307692307,
+          "diff_vs_v1_model": 0.07692307692307693,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.17307692307692307
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.10933031792648827,
+          "reduction_vs_v1_raw": 0.0018139610530620947,
+          "reduction_vs_v2_adjusted": 0.0017696266703561975,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11114427897955036,
+          "v2_adjusted_mean": 0.11109994459684445,
+          "vs_uniform": -4.468207351173618e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.1346153846153846,
+          "diff_vs_v1_model": 0.038461538461538464,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.1346153846153846
+        }
+      }
+    }
+  }
+}

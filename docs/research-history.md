@@ -36,3 +36,31 @@
   - **第二區**（選出 `mixed`）：`screening` `0.154`（對 `v1/model` `+0.077`、對 `v2/hf` `0.000`）、`recent` `0.077`（對 `v1/model` `-0.038`、對 `v2/hf` `-0.077`）、`combined` `0.115`（對 `v1/model` `+0.019`，95% 區間 `[-0.048, +0.087]`，Bonferroni 區間 `[-0.058, +0.096]`；對 `v2/hf` `-0.038`，95% 區間 `[-0.087, 0.000]`）。
 - **Brier 表現（兩區皆未通過門檻）**：因未更換模型與投影，`adjusted` Brier 與 `rolling-v2` 完全相同（第一區 `combined` `0.13455`、Bonferroni 對 `v1/raw` `[-0.00070, +0.00084]`；第二區 `combined` `0.11207`、對 `v1/raw` `[-0.00143, +0.00076]`）。
 - **淘汰原因與處置結果**：`qualified = false`。改用 `ewm_rate_50` 在兩區的前後半段皆落後或平手於八年等權 `lifetime_rate`，且對 `v1/model` 在後半段無法維持正差距，顯示追逐近期熱門號反而放大隨機雜訊。已刪除 `configs/experiments/rolling-ewm50-freq.json` 與 `artifacts/research/rolling-ewm50-freq.json`，並保留 [trials.jsonl](../artifacts/research/trials.jsonl) 第 2 筆紀錄。
+
+## 2026-12-12　第二輪探索（試驗 #3～#4）：三年視窗淘汰，淺層 LightGBM 通過機率門檻
+
+基準缺口來自 [walk-forward-v2.json](../artifacts/experiments/walk-forward-v2.json)（截至 `2026-12-10` 共 104 期）：`rolling-v2/adjusted` 的 Brier score 在第一區為 `0.13456`、第二區為 `0.11196`，相較均勻基準 `0.13296`／`0.10938` 仍分別高出 `+0.00159` 與 `+0.00259`；命中數方面，八年等權 `rolling-v2/historical_frequency`（第一區 `1.087` 顆、第二區 `0.154`）高於全期 `forward-v1/historical_frequency`（第一區 `0.981` 顆、第二區 `0.154`）與現役 `forward-v1/model`（`0.875`／`0.096`），而前輪的短半衰期 `ewm_rate_50` 因雜訊過大退步。本輪測試兩個未嘗試的方向：一是將滾動訓練視窗縮短至三年以檢驗中短視窗能否改善命中數，二是將未剪枝隨機森林換成淺層正規化 `lightgbm` 搭配均勻收縮，檢驗非線性樹模型能否在嚴格 Bonferroni 修正下改善 Brier score 並補齊平行候選的模型多樣性。
+
+本次驗證窗口均為 `as_of=2026-12-12`、`eval_start=2025-12-12`、`recent_start=2026-06-15`（`data_through=2026-12-10`），共 104 期（`screening` 52 期、`recent` 52 期，`skipped=0`）。
+
+### 試驗 #3：`rolling-window3y`（淘汰，已清理設定檔與報告）
+
+- **假設與改動**：沿用 `rolling-v2` 的 `selection-v1` 模型、`lifetime_rate` 頻率來源、`rank_weights = [0.5, 0.5]` 與 `capped-simplex` 投影（`shrinkage_alpha = 0.0`），單一變數將 `training_years` 從 `8` 縮短為 `3`（約 312 期），測試中短滾動視窗能否在不重蹈 `ewm_rate_50` 高變異覆轍的前提下提升第一、二區命中數。
+- **速度與多重檢定**：單期未快取平均耗時 `10.11` 秒（`<= 45s`）；累積試驗數 `3`，`bonferroni_alpha = 0.0167`。
+- **命中數表現（兩區皆未通過門檻）**：
+  - **第一區**（選出 `mixed`）：`screening` `1.038`（對 `v1/model` `+0.058`、對 `v2/hf` `-0.154`）、`recent` `0.942`（對 `v1/model` `+0.173`、對 `v2/hf` `-0.038`）、`combined` `0.990`（對 `v1/model` `+0.115`，95% 區間 `[-0.096, +0.327]`，Bonferroni 區間 `[-0.154, +0.375]`；對 `v2/hf` `-0.096`，95% 區間 `[-0.288, +0.106]`）。
+  - **第二區**（選出 `mixed`）：`screening` `0.192`（對 `v1/model` `+0.096`、對 `v2/hf` `+0.058`），但 `recent` 跌回 `0.077`（對 `v1/model` `-0.019`、對 `v2/hf` `-0.096`），`combined` `0.135`（對 `v1/model` `+0.038`，95% 區間 `[-0.029, +0.106]`，Bonferroni 區間 `[-0.048, +0.125]`；對 `v2/hf` `-0.019`，95% 區間 `[-0.077, +0.038]`）。
+- **Brier 表現（兩區皆未通過門檻）**：未剪枝隨機森林在三年視窗仍過度自信。第一區 `adjusted`：`screening` `0.13438`、`recent` `0.13478`、`combined` `0.13458`（距均勻基準 `+0.00161 > 0.0005`；Bonferroni 區間對 `v1/raw` `[-0.00105, +0.00110]`、對 `v2/adjusted` `[-0.00091, +0.00087]`）。第二區 `adjusted`：`screening` `0.11040`、`recent` `0.11221`、`combined` `0.11130`（距均勻基準 `+0.00193 > 0.0005`；Bonferroni 區間對 `v1/raw` `[-0.00089, +0.00183]`、對 `v2/adjusted` `[-0.00081, +0.00217]`）。
+- **淘汰原因與處置結果**：`qualified = false`。縮短至三年視窗後，第一區在前後兩半段均落後八年 `lifetime_rate`，第二區前半段的領先優勢在後半段完全反轉，顯示較少樣本數反而提高估計變異；機率校準亦無顯著改善。已刪除 `configs/experiments/rolling-window3y.json` 與 `artifacts/research/rolling-window3y.json`，並保留 [trials.jsonl](../artifacts/research/trials.jsonl) 第 3 筆紀錄。
+
+### 試驗 #4：`rolling-lgbm-shallow`（通過，納入平行前瞻觀察）
+
+- **假設與改動**：維持八年滾動視窗、`lifetime_rate` 與 `rank_weights = [0.5, 0.5]`，將未剪枝隨機森林換成淺層強正規化 `lightgbm`（`n_estimators=40`、`num_leaves=4`、`learning_rate=0.03`、`min_child_samples=80`，第一區用 `frequency_gap`、第二區用 `frequency`，[selection-lgbm-shallow.json](../configs/experiments/selection-lgbm-shallow.json)），並於 `capped-simplex` 投影後加上均勻收縮（`area1=0.75`、`area2=0.80`，[rolling-lgbm-shallow.json](../configs/experiments/rolling-lgbm-shallow.json)），目標改善兩區 Brier score 並檢驗淺層樹模型的非線性排序表現。
+- **速度與多重檢定**：單期未快取平均耗時 `11.67` 秒（`<= 45s`）；累積試驗數 `4`，`bonferroni_alpha = 0.0125`。
+- **Brier 表現（兩區皆通過門檻）**：
+  - **第一區**（選出 `rolling-lgbm-shallow/adjusted`）：`screening` `0.13300`（比 `v1/raw` 降 `0.00158`、比 `v2/adjusted` 降 `0.00126`）、`recent` `0.13299`（比 `v1/raw` 降 `0.00161`、比 `v2/adjusted` 降 `0.00186`）、`combined` `0.13300`（距均勻基準 `+0.00003 <= 0.0005`）。Bonferroni 區間（`alpha = 0.0125`）：對 `v1/raw` 為 `[+0.00059, +0.00261]`、對 `v2/adjusted` 為 `[+0.00056, +0.00261]`，下界皆大於 `0`。
+  - **第二區**（選出 `rolling-lgbm-shallow/raw`）：`screening` `0.10933`（比 `v1/raw` 降 `0.00181`、比 `v2/adjusted` 降 `0.00177`）、`recent` `0.11006`（比 `v1/raw` 降 `0.00229`、比 `v2/adjusted` 降 `0.00276`）、`combined` `0.10970`（距均勻基準 `+0.00032 <= 0.0005`）。Bonferroni 區間（`alpha = 0.0125`）：對 `v1/raw` 為 `[+0.00052, +0.00354]`、對 `v2/adjusted` 為 `[+0.00055, +0.00393]`，下界皆大於 `0`。
+- **命中數表現（兩區皆未通過門檻）**：兩區在 `screening` 皆由 `historical_frequency` 勝出，與 `rolling-v2` 完全相同（`diff_vs_v2_hf = 0.000`）：
+  - **第一區**：`screening` `1.192`、`recent` `0.981`、`combined` `1.087`（對 `v1/model` `+0.212`，95% 區間 `[-0.029, +0.452]`，Bonferroni 區間 `[-0.106, +0.519]`）。
+  - **第二區**：`screening` `0.135`、`recent` `0.173`、`combined` `0.154`（對 `v1/model` `+0.058`，95% 區間 `[-0.010, +0.125]`，Bonferroni 區間 `[-0.029, +0.154]`）。
+- **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.0125` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-lgbm-shallow.json)。本次為純設定檔新增且 `parallel_protocols` 原為 2 個，已將 `rolling-lgbm-shallow` 加入 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols`（現滿 3 個：`rolling-v2`、`rolling-logreg-shrink`、`rolling-lgbm-shallow`），`published` 維持不變。值得留意的是，第一區由 `adjusted`（收縮 `0.75`）勝出而第二區由 `raw` 勝出，且整體第二區 Brier（`0.10970`）略高於線性版 `rolling-logreg-shrink`（前輪 `0.10928`），後續可在平行盲測中直接對照線性模型與淺層樹模型的實際前瞻校準穩定度。

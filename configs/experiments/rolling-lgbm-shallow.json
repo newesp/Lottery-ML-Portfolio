@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-lgbm-shallow",
+  "hypothesis": "Replacing unpruned random_forest with shallow heavily-regularized lightgbm (n_estimators=40, num_leaves=4, learning_rate=0.03, min_child_samples=80) and uniform shrinkage (area1=0.75, area2=0.80) on the 8-year rolling window reduces Brier overconfidence relative to forward-v1/raw and rolling-v2/adjusted across screening and recent splits while testing non-linear tree rankings.",
+  "training_years": 8,
+  "report_years": 1,
+  "selection": "configs/experiments/selection-lgbm-shallow.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": {
+    "area1": 0.75,
+    "area2": 0.8
+  }
+}
