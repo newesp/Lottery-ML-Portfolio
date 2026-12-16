@@ -125,8 +125,9 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
                   <td>
                     {entry.hits ? (
                       <span className="hits-tag">
-                        第一區 <b>{entry.hits.model.area1}</b> 顆／第二區{" "}
-                        <b>{entry.hits.model.area2}</b> 顆
+                        第一區 <b>{entry.hits.model.area1}</b> 顆
+                        <br />
+                        第二區 <b>{entry.hits.model.area2}</b> 顆
                       </span>
                     ) : (
                       <span className="muted">—</span>
@@ -159,9 +160,9 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
                   <td>
                     {entry.hits ? (
                       <span className="hits-tag">
-                        第一區 <b>{entry.hits.historical_frequency.area1}</b>{" "}
-                        顆／第二區{" "}
-                        <b>{entry.hits.historical_frequency.area2}</b> 顆
+                        第一區 <b>{entry.hits.historical_frequency.area1}</b> 顆
+                        <br />
+                        第二區 <b>{entry.hits.historical_frequency.area2}</b> 顆
                       </span>
                     ) : (
                       <span className="muted">—</span>
@@ -196,8 +197,9 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
                   <td>
                     {entry.hits?.mixed ? (
                       <span className="hits-tag">
-                        第一區 <b>{entry.hits.mixed.area1}</b> 顆／第二區{" "}
-                        <b>{entry.hits.mixed.area2}</b> 顆
+                        第一區 <b>{entry.hits.mixed.area1}</b> 顆
+                        <br />
+                        第二區 <b>{entry.hits.mixed.area2}</b> 顆
                       </span>
                     ) : (
                       <span className="muted">—</span>
