@@ -6,6 +6,71 @@ import type { ForwardEntry } from "../lib/forward";
 
 const PAGE_SIZE = 10;
 
+function AuditBallGrid({
+  area1,
+  area2,
+  actualA1,
+  actualA2,
+  highlightHits = true,
+}: {
+  area1: number[];
+  area2: number | null;
+  actualA1?: number[];
+  actualA2?: number | null;
+  highlightHits?: boolean;
+}) {
+  return (
+    <div className="audit-ball-layout">
+      <div className="audit-ball-area1">
+        {area1.map((n) => (
+          <NumberBall
+            key={n}
+            number={n}
+            area="area1"
+            isHit={highlightHits && actualA1 ? actualA1.includes(n) : false}
+            size="sm"
+          />
+        ))}
+      </div>
+      {area2 !== null && (
+        <div className="audit-ball-area2">
+          <span className="ball-sep" aria-hidden="true">
+            +
+          </span>
+          <NumberBall
+            number={area2}
+            area="area2"
+            isHit={
+              highlightHits &&
+              actualA2 !== undefined &&
+              actualA2 !== null &&
+              actualA2 === area2
+            }
+            size="sm"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function AuditHitsTag({
+  hits,
+}: {
+  hits: { area1: number; area2: number } | null | undefined;
+}) {
+  if (!hits) {
+    return <span className="muted">—</span>;
+  }
+  return (
+    <span className="hits-tag">
+      第一區 <b>{hits.area1}</b> 顆
+      <br />
+      第二區 <b>{hits.area2}</b> 顆
+    </span>
+  );
+}
+
 export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
   const [page, setPage] = useState(1);
 
@@ -58,152 +123,75 @@ export function ForwardAuditTable({ entries }: { entries: ForwardEntry[] }) {
                   key={entry.cutoff_draw_id}
                   className={isResolved ? "resolved-row" : "pending-row"}
                 >
-                  <td>
-                    <strong>{entry.assumed_target_date}</strong>
-                    {!entry.target_date_matched && (
-                      <span className="audit-warning-text">
-                        （實際開獎日 {entry.target_draw_id}）
-                      </span>
-                    )}
-                    {entry.input_data_changed && (
-                      <span className="audit-warning-text">
-                        （歷史資料曾修正）
-                      </span>
-                    )}
+                  <td data-label="目標開獎日" className="audit-date-cell">
+                    <div className="audit-date-content">
+                      <strong>{entry.assumed_target_date}</strong>
+                      {!entry.target_date_matched && (
+                        <span className="audit-warning-text">
+                          （實際開獎日 {entry.target_draw_id}）
+                        </span>
+                      )}
+                      {entry.input_data_changed && (
+                        <span className="audit-warning-text">
+                          （歷史資料曾修正）
+                        </span>
+                      )}
+                    </div>
                   </td>
-                  <td>
+                  <td data-label="狀態" className="audit-status-cell">
                     <span
                       className={`status-pill ${isResolved ? "resolved" : "pending"}`}
                     >
                       {isResolved ? "已開獎結算" : "待開獎"}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="實際開獎號碼" className="audit-ball-col">
                     {entry.actual ? (
-                      <div className="ball-group">
-                        {actualA1.map((n) => (
-                          <NumberBall
-                            key={n}
-                            number={n}
-                            area="area1"
-                            size="sm"
-                          />
-                        ))}
-                        <span className="ball-sep" aria-hidden="true">
-                          +
-                        </span>
-                        {actualA2 !== null && (
-                          <NumberBall number={actualA2} area="area2" size="sm" />
-                        )}
-                      </div>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
-                  </td>
-                  <td>
-                    <div className="ball-group">
-                      {entry.picks.model.area1.map((n) => (
-                        <NumberBall
-                          key={n}
-                          number={n}
-                          area="area1"
-                          isHit={actualA1.includes(n)}
-                          size="sm"
-                        />
-                      ))}
-                      <span className="ball-sep" aria-hidden="true">
-                        +
-                      </span>
-                      <NumberBall
-                        number={entry.picks.model.area2[0]}
-                        area="area2"
-                        isHit={actualA2 === entry.picks.model.area2[0]}
-                        size="sm"
+                      <AuditBallGrid
+                        area1={actualA1}
+                        area2={actualA2}
+                        highlightHits={false}
                       />
-                    </div>
-                  </td>
-                  <td>
-                    {entry.hits ? (
-                      <span className="hits-tag">
-                        第一區 <b>{entry.hits.model.area1}</b> 顆
-                        <br />
-                        第二區 <b>{entry.hits.model.area2}</b> 顆
-                      </span>
                     ) : (
                       <span className="muted">—</span>
                     )}
                   </td>
-                  <td>
-                    <div className="ball-group">
-                      {entry.picks.historical_frequency.area1.map((n) => (
-                        <NumberBall
-                          key={n}
-                          number={n}
-                          area="area1"
-                          isHit={actualA1.includes(n)}
-                          size="sm"
-                        />
-                      ))}
-                      <span className="ball-sep" aria-hidden="true">
-                        +
-                      </span>
-                      <NumberBall
-                        number={entry.picks.historical_frequency.area2[0]}
-                        area="area2"
-                        isHit={
-                          actualA2 === entry.picks.historical_frequency.area2[0]
-                        }
-                        size="sm"
-                      />
-                    </div>
+                  <td data-label="模型預測選號" className="audit-ball-col">
+                    <AuditBallGrid
+                      area1={entry.picks.model.area1}
+                      area2={entry.picks.model.area2[0]}
+                      actualA1={actualA1}
+                      actualA2={actualA2}
+                    />
                   </td>
-                  <td>
-                    {entry.hits ? (
-                      <span className="hits-tag">
-                        第一區 <b>{entry.hits.historical_frequency.area1}</b> 顆
-                        <br />
-                        第二區 <b>{entry.hits.historical_frequency.area2}</b> 顆
-                      </span>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
+                  <td data-label="模型命中">
+                    <AuditHitsTag hits={entry.hits?.model} />
                   </td>
-                  <td>
+                  <td data-label="歷史頻率選號" className="audit-ball-col">
+                    <AuditBallGrid
+                      area1={entry.picks.historical_frequency.area1}
+                      area2={entry.picks.historical_frequency.area2[0]}
+                      actualA1={actualA1}
+                      actualA2={actualA2}
+                    />
+                  </td>
+                  <td data-label="歷史頻率命中">
+                    <AuditHitsTag hits={entry.hits?.historical_frequency} />
+                  </td>
+                  <td data-label="混合選號" className="audit-ball-col">
                     {entry.picks.mixed ? (
-                      <div className="ball-group">
-                        {entry.picks.mixed.area1.map((n) => (
-                          <NumberBall
-                            key={n}
-                            number={n}
-                            area="area1"
-                            isHit={actualA1.includes(n)}
-                            size="sm"
-                          />
-                        ))}
-                        <span className="ball-sep" aria-hidden="true">
-                          +
-                        </span>
-                        <NumberBall
-                          number={entry.picks.mixed.area2[0]}
-                          area="area2"
-                          isHit={actualA2 === entry.picks.mixed.area2[0]}
-                          size="sm"
-                        />
-                      </div>
+                      <AuditBallGrid
+                        area1={entry.picks.mixed.area1}
+                        area2={entry.picks.mixed.area2[0]}
+                        actualA1={actualA1}
+                        actualA2={actualA2}
+                      />
                     ) : (
                       <span className="muted">—</span>
                     )}
                   </td>
-                  <td>
-                    {entry.hits?.mixed ? (
-                      <span className="hits-tag">
-                        第一區 <b>{entry.hits.mixed.area1}</b> 顆
-                        <br />
-                        第二區 <b>{entry.hits.mixed.area2}</b> 顆
-                      </span>
-                    ) : (
-                      <span className="muted">—</span>
-                    )}
+                  <td data-label="混合選號命中">
+                    <AuditHitsTag hits={entry.hits?.mixed} />
                   </td>
                 </tr>
               );
