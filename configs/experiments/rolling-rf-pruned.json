@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-rf-pruned",
+  "hypothesis": "Pruning selection-v1's random_forest with max_depth=3 and min_samples_leaf=80 (with zero post-hoc uniform shrinkage, shrinkage_alpha=0.0) on the 8-year rolling window eliminates tree probability overconfidence and improves area1 and area2 Brier score over forward-v1/raw and rolling-v2/adjusted across screening and recent splits while staying within +0.0005 of uniform.",
+  "training_years": 8,
+  "report_years": 1,
+  "selection": "configs/experiments/selection-rf-pruned.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": 0.0
+}

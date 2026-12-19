@@ -1,0 +1,236 @@
+{
+  "as_of": "2026-12-19",
+  "bonferroni_alpha": 0.01,
+  "counts": {
+    "combined": 104,
+    "recent": 52,
+    "screening": 52,
+    "skipped": 0
+  },
+  "data_through": "2026-12-17",
+  "effective_trials": 5,
+  "environment": {
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.0",
+    "pandas": "2.3.3",
+    "python": "3.14.3",
+    "scikit-learn": "1.9.1"
+  },
+  "eval_start": "2025-12-19",
+  "gates": {
+    "area1": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.01,
+          "estimate": 0.001447732141591608,
+          "lower": 0.0004113938717546856,
+          "upper": 0.0024783821777836982
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.01,
+          "estimate": 0.0014637016103017657,
+          "lower": 0.0003828862385625707,
+          "upper": 0.0024855190588896864
+        },
+        "pass": true,
+        "selected_method": "rolling-rf-pruned/adjusted"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.22115384615384615,
+          "lower": -0.009615384615384616,
+          "upper": 0.46153846153846156
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": 0.0,
+          "lower": 0.0,
+          "upper": 0.0
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.01,
+          "estimate": 0.22115384615384615,
+          "lower": -0.09615384615384616,
+          "upper": 0.5288461538461539
+        },
+        "pass": false,
+        "selected_method": "rolling-rf-pruned/historical_frequency"
+      }
+    },
+    "area2": {
+      "brier": {
+        "ci_bonferroni_vs_v1_raw": {
+          "alpha": 0.01,
+          "estimate": 0.00227118249596084,
+          "lower": 0.0007782405628112654,
+          "upper": 0.0037257981913898816
+        },
+        "ci_bonferroni_vs_v2_adjusted": {
+          "alpha": 0.01,
+          "estimate": 0.0026390252031768266,
+          "lower": 0.0010513570480537747,
+          "upper": 0.0041393850637065415
+        },
+        "pass": true,
+        "selected_method": "rolling-rf-pruned/adjusted"
+      },
+      "hits": {
+        "ci95_vs_v1_model": {
+          "alpha": 0.05,
+          "estimate": 0.009615384615384616,
+          "lower": -0.057692307692307696,
+          "upper": 0.07692307692307693
+        },
+        "ci95_vs_v2_hf": {
+          "alpha": 0.05,
+          "estimate": -0.057692307692307696,
+          "lower": -0.125,
+          "upper": 0.009615384615384616
+        },
+        "ci_bonferroni_vs_v1_model": {
+          "alpha": 0.01,
+          "estimate": 0.009615384615384616,
+          "lower": -0.07692307692307693,
+          "upper": 0.09615384615384616
+        },
+        "pass": false,
+        "selected_method": "rolling-rf-pruned/model"
+      }
+    }
+  },
+  "hypothesis": "Pruning selection-v1's random_forest with max_depth=3 and min_samples_leaf=80 (with zero post-hoc uniform shrinkage, shrinkage_alpha=0.0) on the 8-year rolling window eliminates tree probability overconfidence and improves area1 and area2 Brier score over forward-v1/raw and rolling-v2/adjusted across screening and recent splits while staying within +0.0005 of uniform.",
+  "identity": {
+    "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+    "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+    "protocol_sha256": "95d1c4e1f19a07f921d46e8a83d379491b597bff8b4c0cf0a7d434dce1c21bc9",
+    "selection_sha256": "e7f7cf1de2cf3262644bf47adf0af171ebd639cf1a3f1a12d9849bc6ea2e723a"
+  },
+  "kind": "candidate_evaluation",
+  "mean_draw_seconds": 12.096800343267834,
+  "protocol_id": "rolling-rf-pruned",
+  "qualified": true,
+  "recent_start": "2026-06-22",
+  "schema_version": 1,
+  "skipped": [],
+  "splits": {
+    "area1": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.13306116655161646,
+          "reduction_vs_v1_raw": 0.001447732141591608,
+          "reduction_vs_v2_adjusted": 0.0014637016103017657,
+          "uniform_mean": 0.1329639889196676,
+          "v1_raw_mean": 0.13450889869320806,
+          "v2_adjusted_mean": 0.13452486816191822,
+          "vs_uniform": 9.717763194888276e-05
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 1.0865384615384615,
+          "diff_vs_v1_model": 0.22115384615384615,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.8653846153846154,
+          "v2_hf_mean": 1.0865384615384615
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.1330986250322739,
+          "reduction_vs_v1_raw": 0.0013982057116694174,
+          "reduction_vs_v2_adjusted": 0.00188118121484087,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.13449683074394334,
+          "v2_adjusted_mean": 0.13497980624711478,
+          "vs_uniform": 0.00013463611260635153
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.9807692307692307,
+          "diff_vs_v1_model": 0.23076923076923078,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.75,
+          "v2_hf_mean": 0.9807692307692307
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.13302370807095898,
+          "reduction_vs_v1_raw": 0.0014972585715137985,
+          "reduction_vs_v2_adjusted": 0.0010462220057626617,
+          "uniform_mean": 0.13296398891966754,
+          "v1_raw_mean": 0.13452096664247276,
+          "v2_adjusted_mean": 0.13406993007672163,
+          "vs_uniform": 5.971915129141397e-05
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 1.1923076923076923,
+          "diff_vs_v1_model": 0.21153846153846154,
+          "diff_vs_v2_hf": 0.0,
+          "v1_model_mean": 0.9807692307692307,
+          "v2_hf_mean": 1.1923076923076923
+        }
+      }
+    },
+    "area2": {
+      "combined": {
+        "brier": {
+          "candidate_mean": 0.10950188298084697,
+          "reduction_vs_v1_raw": 0.00227118249596084,
+          "reduction_vs_v2_adjusted": 0.0026390252031768266,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.1117730654768078,
+          "v2_adjusted_mean": 0.1121409081840238,
+          "vs_uniform": 0.00012688298084696299
+        },
+        "draw_count": 104,
+        "hits": {
+          "candidate_mean": 0.10576923076923077,
+          "diff_vs_v1_model": 0.009615384615384616,
+          "diff_vs_v2_hf": -0.057692307692307696,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.16346153846153846
+        }
+      },
+      "recent": {
+        "brier": {
+          "candidate_mean": 0.10993113002002551,
+          "reduction_vs_v1_raw": 0.002482582224357154,
+          "reduction_vs_v2_adjusted": 0.003191169319579363,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11241371224438268,
+          "v2_adjusted_mean": 0.11312229933960488,
+          "vs_uniform": 0.0005561300200255181
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.038461538461538464,
+          "diff_vs_v1_model": -0.057692307692307696,
+          "diff_vs_v2_hf": -0.15384615384615385,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.19230769230769232
+        }
+      },
+      "screening": {
+        "brier": {
+          "candidate_mean": 0.10907263594166842,
+          "reduction_vs_v1_raw": 0.0020597827675645263,
+          "reduction_vs_v2_adjusted": 0.0020868810867742896,
+          "uniform_mean": 0.109375,
+          "v1_raw_mean": 0.11113241870923292,
+          "v2_adjusted_mean": 0.1111595170284427,
+          "vs_uniform": -0.00030236405833159217
+        },
+        "draw_count": 52,
+        "hits": {
+          "candidate_mean": 0.17307692307692307,
+          "diff_vs_v1_model": 0.07692307692307693,
+          "diff_vs_v2_hf": 0.038461538461538464,
+          "v1_model_mean": 0.09615384615384616,
+          "v2_hf_mean": 0.1346153846153846
+        }
+      }
+    }
+  }
+}

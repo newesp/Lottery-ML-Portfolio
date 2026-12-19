@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-logreg-all",
+  "hypothesis": "Expanding training_years from 8 to all available history while keeping selection-logreg-shrink (L2 logistic_regression C=0.01), lifetime_rate, and uniform shrinkage (area1=0.85, area2=0.90) tests whether doubling sample size further reduces area1 and area2 Brier error and stabilizes hit counts across screening and recent splits.",
+  "training_years": "all",
+  "report_years": 1,
+  "selection": "configs/experiments/selection-logreg-shrink.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": {
+    "area1": 0.85,
+    "area2": 0.9
+  }
+}

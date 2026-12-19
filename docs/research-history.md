@@ -64,3 +64,33 @@
   - **第一區**：`screening` `1.192`、`recent` `0.981`、`combined` `1.087`（對 `v1/model` `+0.212`，95% 區間 `[-0.029, +0.452]`，Bonferroni 區間 `[-0.106, +0.519]`）。
   - **第二區**：`screening` `0.135`、`recent` `0.173`、`combined` `0.154`（對 `v1/model` `+0.058`，95% 區間 `[-0.010, +0.125]`，Bonferroni 區間 `[-0.029, +0.154]`）。
 - **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.0125` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-lgbm-shallow.json)。本次為純設定檔新增且 `parallel_protocols` 原為 2 個，已將 `rolling-lgbm-shallow` 加入 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols`（現滿 3 個：`rolling-v2`、`rolling-logreg-shrink`、`rolling-lgbm-shallow`），`published` 維持不變。值得留意的是，第一區由 `adjusted`（收縮 `0.75`）勝出而第二區由 `raw` 勝出，且整體第二區 Brier（`0.10970`）略高於線性版 `rolling-logreg-shrink`（前輪 `0.10928`），後續可在平行盲測中直接對照線性模型與淺層樹模型的實際前瞻校準穩定度。
+
+## 2026-12-19　第三輪探索（試驗 #5～#6）：剪枝隨機森林與全期羅吉斯迴歸皆通過機率門檻（待審查）
+
+基準缺口來自 [walk-forward-v2.json](../artifacts/experiments/walk-forward-v2.json)（截至 `2026-12-17` 共 105 期）：`rolling-v2/adjusted` 的 Brier score 在第一區為 `0.13456`、第二區為 `0.11212`，相較均勻基準 `0.13296`／`0.10938` 仍分別高出 `+0.00159` 與 `+0.00274`；命中數方面，`rolling-v2/historical_frequency`（第一區 `1.076` 顆、第二區 `0.162`）領先 `forward-v1/model`（`0.867`／`0.095`），而 `forward-v1/historical_frequency` 為第一區 `1.000` 顆、第二區 `0.162`。前兩輪已證實強 L2 `logistic_regression`（#1）與淺層 `lightgbm`（#4）在搭配均勻收縮時可通過 Brier 門檻，並淘汰了短半衰期 `ewm_rate_50`（#2）與三年短視窗（#3）；但尚未獨立驗證「不加均勻收縮、只對原本隨機森林剪枝」能否單獨根治過擬合，以及與三年視窗相反方向的「全期視窗 `"all"`」搭配線性模型是否能進一步壓低 Brier 並改善命中穩定度。
+
+本次驗證窗口均為 `as_of=2026-12-19`、`eval_start=2025-12-19`、`recent_start=2026-06-22`（`data_through=2026-12-17`），共 104 期（`screening` 52 期、`recent` 52 期，`skipped=0`）。
+
+### 試驗 #5：`rolling-rf-pruned`（通過，因 `parallel_protocols` 已滿 3 個註記待審查）
+
+- **假設與改動**：保留 `rolling-v2` 的八年視窗、`lifetime_rate`、`rank_weights = [0.5, 0.5]`、`selection-v1` 特徵集（第一區 `frequency_gap`、第二區 `full`）與零均勻收縮（`shrinkage_alpha = 0.0`），單一改動將隨機森林剪枝為 `max_depth=3`、`min_samples_leaf=80`（[selection-rf-pruned.json](../configs/experiments/selection-rf-pruned.json)、[rolling-rf-pruned.json](../configs/experiments/rolling-rf-pruned.json)），檢驗不依賴後處理均勻收縮是否就能消除隨機森林的過度自信誤差並改善兩區 Brier score。
+- **速度與多重檢定**：單期未快取平均耗時 `12.10` 秒（`<= 45s`，較未剪枝隨機森林 #2 的 `25.42` 秒縮短逾半）；累積試驗數 `5`，`bonferroni_alpha = 0.01`。
+- **Brier 表現（兩區皆由 `rolling-rf-pruned/adjusted` 勝出並通過門檻）**：
+  - **第一區**：`screening` `0.13302`（比 `v1/raw` 降 `0.00150`、比 `v2/adjusted` 降 `0.00105`）、`recent` `0.13310`（比 `v1/raw` 降 `0.00140`、比 `v2/adjusted` 降 `0.00188`）、`combined` `0.13306`（距均勻基準 `+0.00010 <= 0.0005`）。Bonferroni 區間（`alpha = 0.01`）：對 `v1/raw` 為 `[+0.00041, +0.00248]`、對 `v2/adjusted` 為 `[+0.00038, +0.00249]`，下界皆大於 `0`。
+  - **第二區**：`screening` `0.10907`（比 `v1/raw` 降 `0.00206`、比 `v2/adjusted` 降 `0.00209`）、`recent` `0.10993`（比 `v1/raw` 降 `0.00248`、比 `v2/adjusted` 降 `0.00319`）、`combined` `0.10950`（距均勻基準 `+0.00013 <= 0.0005`）。Bonferroni 區間（`alpha = 0.01`）：對 `v1/raw` 為 `[+0.00078, +0.00373]`、對 `v2/adjusted` 為 `[+0.00105, +0.00414]`，下界皆大於 `0`。
+- **命中數表現（兩區皆未通過門檻）**：
+  - **第一區**（選出 `historical_frequency`，與 `rolling-v2` 相同）：`screening` `1.192`、`recent` `0.981`、`combined` `1.087`（對 `v1/model` `+0.221`，95% 區間 `[-0.010, +0.462]`，Bonferroni 區間 `[-0.096, +0.529]`；對 `v2/hf` `0.000`）。
+  - **第二區**（選出 `model`）：`screening` `0.173`（對 `v1/model` `+0.077`、對 `v2/hf` `+0.038`），但 `recent` 掉到 `0.038`（對 `v1/model` `-0.058`、對 `v2/hf` `-0.154`），`combined` `0.106`（對 `v1/model` `+0.010`，95% 區間 `[-0.058, +0.077]`，Bonferroni 區間 `[-0.077, +0.096]`；對 `v2/hf` `-0.058`，95% 區間 `[-0.125, +0.010]`），後半段反轉失守。
+- **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.01` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-rf-pruned.json)。因 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols` 已滿 3 個，維持 `forward-methods.json`（含 `published`）不變並**註記待審查**。這組結果確認原本隨機森林的過度自信可以直接靠深度與葉節點剪枝搭配 `capped-simplex` 投影解決，不必靠均勻收縮硬拉。
+
+### 試驗 #6：`rolling-logreg-all`（通過，因 `parallel_protocols` 已滿 3 個註記待審查）
+
+- **假設與改動**：沿用試驗 #1 的 [selection-logreg-shrink.json](../configs/experiments/selection-logreg-shrink.json)（強 L2 `logistic_regression`，`C=0.01`）、`lifetime_rate`、`rank_weights = [0.5, 0.5]` 與均勻收縮設定（`area1=0.85`、`area2=0.90`），單一變數將 `training_years` 從 `8` 擴張為全期 `"all"`（[rolling-logreg-all.json](../configs/experiments/rolling-logreg-all.json)），檢驗樣本數倍增能否進一步壓低兩區 Brier 並穩定命中數。
+- **速度與多重檢定**：單期未快取平均耗時 `0.91` 秒（`<= 45s`，全期共用特徵矩陣與線性模型大幅降低運算成本）；累積試驗數 `6`，`bonferroni_alpha = 0.0083`。
+- **Brier 表現（兩區皆由 `rolling-logreg-all/raw` 勝出並通過門檻）**：
+  - **第一區**：`screening` `0.13293`（比 `v1/raw` 降 `0.00159`、比 `v2/adjusted` 降 `0.00114`）、`recent` `0.13301`（比 `v1/raw` 降 `0.00149`、比 `v2/adjusted` 降 `0.00197`）、`combined` `0.13297`（距均勻基準 `+0.00001 <= 0.0005`，為目前各輪第一區最低 Brier）。Bonferroni 區間（`alpha = 0.0083`）：對 `v1/raw` 為 `[+0.00044, +0.00261]`、對 `v2/adjusted` 為 `[+0.00044, +0.00260]`，下界皆大於 `0`。
+  - **第二區**：`screening` `0.10934`（比 `v1/raw` 降 `0.00179`、比 `v2/adjusted` 降 `0.00182`）、`recent` `0.10972`（比 `v1/raw` 降 `0.00269`、比 `v2/adjusted` 降 `0.00340`）、`combined` `0.10953`（距均勻基準 `+0.00016 <= 0.0005`）。Bonferroni 區間（`alpha = 0.0083`）：對 `v1/raw` 為 `[+0.00057, +0.00383]`、對 `v2/adjusted` 為 `[+0.00072, +0.00437]`，下界皆大於 `0`。
+- **命中數表現（兩區皆未通過門檻）**：
+  - **第一區**（選出全期 `historical_frequency`）：`screening` `1.173`（對 `v1/model` `+0.192`、對 `v2/hf` `-0.019`）、`recent` `0.827`（對 `v1/model` `+0.077`、對 `v2/hf` `-0.154`）、`combined` `1.000`（對 `v1/model` `+0.135`，95% 區間 `[-0.096, +0.365]`，Bonferroni 區間 `[-0.163, +0.442]`；對 `v2/hf` `-0.087`，95% 區間 `[-0.269, +0.096]`），前後兩段均遜於八年頻率。
+  - **第二區**（選出 `mixed`）：`screening` `0.154`（對 `v1/model` `+0.058`、對 `v2/hf` `+0.019`）、`recent` `0.173`（對 `v1/model` `+0.077`、對 `v2/hf` `-0.019`）、`combined` `0.163`（對 `v1/model` `+0.067`，95% 區間 `[-0.019, +0.154]`，Bonferroni 區間 `[-0.048, +0.183]`；對 `v2/hf` `0.000`，95% 區間 `[-0.058, +0.058]`），對 `v1/model` 雖在兩半段都正成長，但 95% 下界微幅跨零且對 `v2/hf` 整體持平未超車。
+- **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.0083` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-logreg-all.json)。因 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols` 已滿 3 個，維持 `forward-methods.json`（含 `published`）不變並**註記待審查**；後續若要替換平行觀察名單，`rolling-logreg-all` 具備極低運算成本（`0.91` 秒／期）與最貼近均勻基準的第一區 Brier（`0.13297`），可作為線性模型的候選替換對象。
