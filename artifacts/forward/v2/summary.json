@@ -215,6 +215,56 @@
       "status": "collecting"
     },
     {
+      "environment_changes": [],
+      "excluded": [],
+      "included": [],
+      "interval": null,
+      "plan": {
+        "area": "area2",
+        "candidate": "rolling-logreg-shrink/adjusted",
+        "environments": {
+          "forward-v1": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          },
+          "rolling-logreg-shrink": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          }
+        },
+        "first": "2026-12-28",
+        "id": "area2-rolling-logreg-shrink-brier-round1",
+        "identities": {
+          "forward-v1": {
+            "code_sha256": "f2e68d77ae65dcdafc84b3edafd0919c11304e602bb0451430d35b68e011ac0e",
+            "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+            "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa"
+          },
+          "rolling-logreg-shrink": {
+            "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+            "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+            "protocol_sha256": "bbc43a5db61d3b6db3c5c8e4ce510cf02652c5c8b751cc6ec9f9ab2cc0687c36",
+            "selection_sha256": "3b65d3ce8b4def8eccc8f25a2ed145700660f357a0f15d1b797886ad86aac388"
+          }
+        },
+        "incumbent": "forward-v1/raw",
+        "margin": 0.0,
+        "metric": "brier",
+        "references": {},
+        "registered_at": "2026-12-25T14:03:06.366945+08:00",
+        "required": 104,
+        "resamples": 10000,
+        "seed": 2026
+      },
+      "status": "collecting"
+    },
+    {
       "environment_changes": [
         {
           "environment": {
