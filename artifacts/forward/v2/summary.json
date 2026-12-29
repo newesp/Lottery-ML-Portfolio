@@ -89,6 +89,28 @@
           },
           "role": "candidate",
           "target": "2026-12-24"
+        },
+        {
+          "environment": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          },
+          "role": "incumbent",
+          "target": "2026-12-28"
+        },
+        {
+          "environment": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          },
+          "role": "candidate",
+          "target": "2026-12-28"
         }
       ],
       "excluded": [],
@@ -212,6 +234,30 @@
             "incumbent": "2026-12-22T15:37:59.545396+08:00"
           },
           "target": "2026-12-24"
+        },
+        {
+          "actual": {
+            "area1": [
+              6,
+              16,
+              19,
+              23,
+              28,
+              36
+            ],
+            "area2": 5,
+            "draw_date": "2026-12-28",
+            "draw_id": "2026-12-28"
+          },
+          "candidate": 0.0,
+          "difference": -2.0,
+          "draw_id": "2026-12-28",
+          "incumbent": 2.0,
+          "registrations": {
+            "candidate": "2026-12-25T15:44:22.166723+08:00",
+            "incumbent": "2026-12-25T15:44:12.974950+08:00"
+          },
+          "target": "2026-12-28"
         }
       ],
       "interval": null,
@@ -263,7 +309,32 @@
     {
       "environment_changes": [],
       "excluded": [],
-      "included": [],
+      "included": [
+        {
+          "actual": {
+            "area1": [
+              6,
+              16,
+              19,
+              23,
+              28,
+              36
+            ],
+            "area2": 5,
+            "draw_date": "2026-12-28",
+            "draw_id": "2026-12-28"
+          },
+          "candidate": 0.10887819746868092,
+          "difference": 0.01329074041711148,
+          "draw_id": "2026-12-28",
+          "incumbent": 0.1221689378857924,
+          "registrations": {
+            "candidate": "2026-12-25T15:44:25.202748+08:00",
+            "incumbent": "2026-12-25T15:44:12.974950+08:00"
+          },
+          "target": "2026-12-28"
+        }
+      ],
       "interval": null,
       "plan": {
         "area": "area2",
@@ -399,6 +470,28 @@
           },
           "role": "candidate",
           "target": "2026-12-24"
+        },
+        {
+          "environment": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          },
+          "role": "incumbent",
+          "target": "2026-12-28"
+        },
+        {
+          "environment": {
+            "lightgbm": "4.7.0",
+            "numpy": "2.5.5",
+            "pandas": "2.3.3",
+            "python": "3.12.16",
+            "scikit-learn": "1.10.0"
+          },
+          "role": "candidate",
+          "target": "2026-12-28"
         }
       ],
       "excluded": [],
@@ -522,6 +615,30 @@
             "incumbent": "2026-12-22T15:37:59.545396+08:00"
           },
           "target": "2026-12-24"
+        },
+        {
+          "actual": {
+            "area1": [
+              6,
+              16,
+              19,
+              23,
+              28,
+              36
+            ],
+            "area2": 5,
+            "draw_date": "2026-12-28",
+            "draw_id": "2026-12-28"
+          },
+          "candidate": 0.0,
+          "difference": 0.0,
+          "draw_id": "2026-12-28",
+          "incumbent": 0.0,
+          "registrations": {
+            "candidate": "2026-12-25T15:44:22.166723+08:00",
+            "incumbent": "2026-12-25T15:44:12.974950+08:00"
+          },
+          "target": "2026-12-28"
         }
       ],
       "interval": null,
@@ -571,7 +688,7 @@
       "status": "collecting"
     }
   ],
-  "data_through": "2026-12-24",
+  "data_through": "2026-12-28",
   "entries": [
     {
       "actual": {
@@ -1438,7 +1555,19 @@
       "version": "rolling-lgbm-shallow"
     },
     {
-      "actual": null,
+      "actual": {
+        "area1": [
+          6,
+          16,
+          19,
+          23,
+          28,
+          36
+        ],
+        "area2": 5,
+        "draw_date": "2026-12-28",
+        "draw_id": "2026-12-28"
+      },
       "areas": {
         "area1": {
           "picks": {
@@ -1706,11 +1835,287 @@
       "kind": "forward",
       "protocol_sha256": "62b9569f1554f84180f22a8d3229fb73e9e562b1f331de92484767df58dc216d",
       "selection_sha256": "47d1faf075dd36d7be2b4579273b8da29dd58e71a200c93f98054700d9ed2984",
-      "status": "pending",
+      "status": "resolved",
       "target": "2026-12-28",
       "train_count": 833,
       "train_first": "2018-12-31",
       "train_last": "2026-12-24",
+      "version": "rolling-lgbm-shallow"
+    },
+    {
+      "actual": null,
+      "areas": {
+        "area1": {
+          "picks": {
+            "historical_frequency": [
+              3,
+              14,
+              17,
+              25,
+              29,
+              31
+            ],
+            "mixed": [
+              4,
+              14,
+              20,
+              27,
+              29,
+              31
+            ],
+            "model": [
+              4,
+              9,
+              10,
+              13,
+              20,
+              27
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.15709784459983886,
+              0.1580832145898329,
+              0.15758097462420176,
+              0.15930872553270337,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.15650480106021764,
+              0.1580832145898329,
+              0.15917956543678802,
+              0.15982566949258503,
+              0.15727092563451747,
+              0.15786046016327301,
+              0.15876614025131264,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.15736051043538862,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.16007069499189247,
+              0.15736051043538862,
+              0.15786046016327301,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.15650480106021764,
+              0.1570919129333641,
+              0.15930872553270337,
+              0.1580832145898329,
+              0.1580832145898329,
+              0.1585402931157025,
+              0.1580832145898329,
+              0.15786046016327301,
+              0.15727092563451747,
+              0.15702127058391505,
+              0.1565350779374327,
+              0.1580832145898329,
+              0.15675173145996868,
+              0.15581929991003124
+            ],
+            "raw": [
+              0.15515766003142528,
+              0.15909913999140146,
+              0.1570901801288769,
+              0.1640011837628833,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.15278548587294044,
+              0.15909913999140146,
+              0.16348454337922194,
+              0.16606895960241005,
+              0.15584998417013973,
+              0.15820812228516193,
+              0.16183084263732048,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.15620832337362436,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.1670490615996397,
+              0.15620832337362436,
+              0.15820812228516193,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.15278548587294044,
+              0.15513393336552628,
+              0.1640011837628833,
+              0.15909913999140146,
+              0.15909913999140146,
+              0.16092745409487993,
+              0.15909913999140146,
+              0.15820812228516193,
+              0.15584998417013973,
+              0.15485136396773008,
+              0.15290659338180068,
+              0.15909913999140146,
+              0.15377320747194453,
+              0.15004348127219483
+            ]
+          }
+        },
+        "area2": {
+          "picks": {
+            "historical_frequency": [
+              2
+            ],
+            "mixed": [
+              4
+            ],
+            "model": [
+              7
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.12481503433777413,
+              0.12184620114523585,
+              0.1248729929744051,
+              0.12586339178848419,
+              0.1257680642471761,
+              0.12305162213329501,
+              0.12791930158514547,
+              0.12586339178848419
+            ],
+            "raw": [
+              0.1208200161400395,
+              0.10597585017734805,
+              0.12110980932319428,
+              0.12606180339358972,
+              0.12558516568704928,
+              0.11200295511764387,
+              0.13634135237689615,
+              0.12606180339358972
+            ]
+          }
+        }
+      },
+      "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+      "cutoff_draw_id": "2026-12-28",
+      "definition": {
+        "features": {
+          "ewm_halflives": [
+            5,
+            10,
+            20,
+            50
+          ],
+          "feature_sets": {
+            "frequency": [
+              "frequency"
+            ],
+            "frequency_gap": [
+              "frequency",
+              "gap"
+            ],
+            "full": [
+              "frequency",
+              "gap",
+              "context",
+              "cooccurrence"
+            ],
+            "temporal_context": [
+              "frequency",
+              "context"
+            ]
+          },
+          "rolling_windows": [
+            3,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200
+          ],
+          "schema_version": "1.0.0",
+          "version": "v1"
+        },
+        "protocol": {
+          "features": "configs/features/v1.json",
+          "frequency_source": "lifetime_rate",
+          "hypothesis": "Replacing unpruned random_forest with shallow heavily-regularized lightgbm (n_estimators=40, num_leaves=4, learning_rate=0.03, min_child_samples=80) and uniform shrinkage (area1=0.75, area2=0.80) on the 8-year rolling window reduces Brier overconfidence relative to forward-v1/raw and rolling-v2/adjusted across screening and recent splits while testing non-linear tree rankings.",
+          "projection": "capped-simplex",
+          "protocol_id": "rolling-lgbm-shallow",
+          "rank_weights": [
+            0.5,
+            0.5
+          ],
+          "report_years": 1,
+          "schema_version": 2,
+          "selection": "configs/experiments/selection-lgbm-shallow.json",
+          "shrinkage_alpha": {
+            "area1": 0.75,
+            "area2": 0.8
+          },
+          "training_years": 8
+        },
+        "selection": {
+          "areas": {
+            "area1": {
+              "config_id": "lgbm-shallow-l4",
+              "feature_set": "frequency_gap",
+              "model": "lightgbm",
+              "parameters": {
+                "config_id": "lgbm-shallow-l4",
+                "learning_rate": 0.03,
+                "min_child_samples": 80,
+                "n_estimators": 40,
+                "num_leaves": 4
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            },
+            "area2": {
+              "config_id": "lgbm-shallow-l4",
+              "feature_set": "frequency",
+              "model": "lightgbm",
+              "parameters": {
+                "config_id": "lgbm-shallow-l4",
+                "learning_rate": 0.03,
+                "min_child_samples": 80,
+                "n_estimators": 40,
+                "num_leaves": 4
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            }
+          },
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 2026,
+          "holdout_start": "2024-01-01",
+          "schema_version": "2.0.0",
+          "selection_id": "selection-lgbm-shallow",
+          "selection_metric": "walk_forward_screening"
+        }
+      },
+      "environment": {
+        "lightgbm": "4.7.0",
+        "numpy": "2.6.0",
+        "pandas": "2.3.3",
+        "python": "3.12.16",
+        "scikit-learn": "1.10.0"
+      },
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "generated_at": "2026-12-29T16:26:08.196250+08:00",
+      "git_commit": "40bb8525832b7c925d10f62f1fbf5907ca86fda1",
+      "input_data_changed": false,
+      "input_sha256": "70f8d3d64c13d1b6b70661262dbe758c9869c1f20ccd451f2a61de492abd89db",
+      "kind": "forward",
+      "protocol_sha256": "62b9569f1554f84180f22a8d3229fb73e9e562b1f331de92484767df58dc216d",
+      "selection_sha256": "47d1faf075dd36d7be2b4579273b8da29dd58e71a200c93f98054700d9ed2984",
+      "status": "pending",
+      "target": "2026-12-31",
+      "train_count": 834,
+      "train_first": "2018-12-31",
+      "train_last": "2026-12-28",
       "version": "rolling-lgbm-shallow"
     },
     {
@@ -3124,7 +3529,19 @@
       "version": "rolling-logreg-shrink"
     },
     {
-      "actual": null,
+      "actual": {
+        "area1": [
+          6,
+          16,
+          19,
+          23,
+          28,
+          36
+        ],
+        "area2": 5,
+        "draw_date": "2026-12-28",
+        "draw_id": "2026-12-28"
+      },
       "areas": {
         "area1": {
           "picks": {
@@ -3386,11 +3803,281 @@
       "kind": "forward",
       "protocol_sha256": "bbc43a5db61d3b6db3c5c8e4ce510cf02652c5c8b751cc6ec9f9ab2cc0687c36",
       "selection_sha256": "3b65d3ce8b4def8eccc8f25a2ed145700660f357a0f15d1b797886ad86aac388",
-      "status": "pending",
+      "status": "resolved",
       "target": "2026-12-28",
       "train_count": 833,
       "train_first": "2018-12-31",
       "train_last": "2026-12-24",
+      "version": "rolling-logreg-shrink"
+    },
+    {
+      "actual": null,
+      "areas": {
+        "area1": {
+          "picks": {
+            "historical_frequency": [
+              3,
+              14,
+              17,
+              25,
+              29,
+              31
+            ],
+            "mixed": [
+              6,
+              16,
+              19,
+              21,
+              28,
+              31
+            ],
+            "model": [
+              6,
+              13,
+              16,
+              19,
+              28,
+              32
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.158093095787075,
+              0.15791671264368617,
+              0.15743802319310446,
+              0.15812110186856299,
+              0.1573564518530851,
+              0.15917172139962438,
+              0.1571304580677361,
+              0.15785265196787102,
+              0.1585428671233413,
+              0.15743727499681542,
+              0.15787937273339864,
+              0.15794750060371796,
+              0.1600541017816126,
+              0.1573017495659588,
+              0.1576128140866141,
+              0.15987811665054688,
+              0.15654306385186884,
+              0.15810695348443282,
+              0.1590280305584477,
+              0.15841879880491289,
+              0.15828168786845803,
+              0.15765332956032646,
+              0.15716394122769833,
+              0.158264574384517,
+              0.15684150053628448,
+              0.1579599371786704,
+              0.15824912352038678,
+              0.15864573880646415,
+              0.155600173260237,
+              0.15857917280829317,
+              0.1585638912211426,
+              0.15912443047452343,
+              0.15814825086825252,
+              0.15647983562567608,
+              0.15700455439871924,
+              0.1579876886517128,
+              0.15731985008482247,
+              0.156301458501402
+            ],
+            "raw": [
+              0.15958619577013877,
+              0.15841030814754664,
+              0.15521904514366852,
+              0.15977290298005875,
+              0.15467523621020618,
+              0.1667770331871347,
+              0.15316861097454612,
+              0.1579832369754456,
+              0.16258467134524757,
+              0.15521405716840833,
+              0.15816137541229647,
+              0.15861556121442524,
+              0.17265956906705618,
+              0.15431055429603086,
+              0.15638431776706616,
+              0.17148633485995135,
+              0.1492526495354311,
+              0.15967858041919086,
+              0.16581909424595673,
+              0.16175754922239133,
+              0.16084347631269233,
+              0.15665442092514864,
+              0.15339183204096093,
+              0.16072938641975215,
+              0.15124222743153543,
+              0.15869847171410809,
+              0.1606263806588841,
+              0.16327048256606652,
+              0.1429667122578856,
+              0.16282670924492657,
+              0.1627248319972561,
+              0.16646176035312843,
+              0.15995389631132217,
+              0.14883112802747933,
+              0.1523292531811004,
+              0.1588834815343908,
+              0.15443122442178864,
+              0.14764194719898555
+            ]
+          }
+        },
+        "area2": {
+          "picks": {
+            "historical_frequency": [
+              2
+            ],
+            "mixed": [
+              4
+            ],
+            "model": [
+              5
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.12398748077873438,
+              0.12304173148648534,
+              0.12471957033227835,
+              0.126613725982976,
+              0.12724277337293932,
+              0.12361009874908073,
+              0.12441913021213886,
+              0.12636548908536704
+            ],
+            "raw": [
+              0.11633948628438871,
+              0.10688199336189831,
+              0.12366038181982837,
+              0.14260193832680473,
+              0.14889241222643815,
+              0.11256566598785227,
+              0.12065598061843354,
+              0.1401195693507154
+            ]
+          }
+        }
+      },
+      "code_sha256": "aa54f9e0d9c7217c0fa7959e44563ee0ac34e6f5e82c3e9e69861db9b8ae24e7",
+      "cutoff_draw_id": "2026-12-28",
+      "definition": {
+        "features": {
+          "ewm_halflives": [
+            5,
+            10,
+            20,
+            50
+          ],
+          "feature_sets": {
+            "frequency": [
+              "frequency"
+            ],
+            "frequency_gap": [
+              "frequency",
+              "gap"
+            ],
+            "full": [
+              "frequency",
+              "gap",
+              "context",
+              "cooccurrence"
+            ],
+            "temporal_context": [
+              "frequency",
+              "context"
+            ]
+          },
+          "rolling_windows": [
+            3,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200
+          ],
+          "schema_version": "1.0.0",
+          "version": "v1"
+        },
+        "protocol": {
+          "features": "configs/features/v1.json",
+          "frequency_source": "lifetime_rate",
+          "hypothesis": "Replacing unpruned random_forest with strongly L2-regularized logistic_regression (C=0.01) and uniform shrinkage (area1=0.85, area2=0.90) reduces probability overconfidence and improves Brier score over forward-v1/raw and rolling-v2/adjusted across screening and recent splits while staying near the uniform baseline.",
+          "projection": "capped-simplex",
+          "protocol_id": "rolling-logreg-shrink",
+          "rank_weights": [
+            0.5,
+            0.5
+          ],
+          "report_years": 1,
+          "schema_version": 2,
+          "selection": "configs/experiments/selection-logreg-shrink.json",
+          "shrinkage_alpha": {
+            "area1": 0.85,
+            "area2": 0.9
+          },
+          "training_years": 8
+        },
+        "selection": {
+          "areas": {
+            "area1": {
+              "config_id": "lr-c0.01",
+              "feature_set": "frequency_gap",
+              "model": "logistic_regression",
+              "parameters": {
+                "C": 0.01,
+                "config_id": "lr-c0.01"
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            },
+            "area2": {
+              "config_id": "lr-c0.01",
+              "feature_set": "frequency",
+              "model": "logistic_regression",
+              "parameters": {
+                "C": 0.01,
+                "config_id": "lr-c0.01"
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            }
+          },
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 2026,
+          "holdout_start": "2024-01-01",
+          "schema_version": "2.0.0",
+          "selection_id": "selection-logreg-shrink",
+          "selection_metric": "walk_forward_screening"
+        }
+      },
+      "environment": {
+        "lightgbm": "4.7.0",
+        "numpy": "2.6.0",
+        "pandas": "2.3.3",
+        "python": "3.12.16",
+        "scikit-learn": "1.10.0"
+      },
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "generated_at": "2026-12-29T16:26:04.145959+08:00",
+      "git_commit": "40bb8525832b7c925d10f62f1fbf5907ca86fda1",
+      "input_data_changed": false,
+      "input_sha256": "70f8d3d64c13d1b6b70661262dbe758c9869c1f20ccd451f2a61de492abd89db",
+      "kind": "forward",
+      "protocol_sha256": "bbc43a5db61d3b6db3c5c8e4ce510cf02652c5c8b751cc6ec9f9ab2cc0687c36",
+      "selection_sha256": "3b65d3ce8b4def8eccc8f25a2ed145700660f357a0f15d1b797886ad86aac388",
+      "status": "pending",
+      "target": "2026-12-31",
+      "train_count": 834,
+      "train_first": "2018-12-31",
+      "train_last": "2026-12-28",
       "version": "rolling-logreg-shrink"
     },
     {
@@ -5658,7 +6345,19 @@
       "version": "rolling-v2"
     },
     {
-      "actual": null,
+      "actual": {
+        "area1": [
+          6,
+          16,
+          19,
+          23,
+          28,
+          36
+        ],
+        "area2": 5,
+        "draw_date": "2026-12-28",
+        "draw_id": "2026-12-28"
+      },
       "areas": {
         "area1": {
           "picks": {
@@ -5921,35 +6620,306 @@
       "kind": "forward",
       "protocol_sha256": "b394e912e4343e71b82e51c2cf2836419000f052e4faf93d4d054d975892994f",
       "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa",
-      "status": "pending",
+      "status": "resolved",
       "target": "2026-12-28",
       "train_count": 833,
       "train_first": "2018-12-31",
       "train_last": "2026-12-24",
       "version": "rolling-v2"
+    },
+    {
+      "actual": null,
+      "areas": {
+        "area1": {
+          "picks": {
+            "historical_frequency": [
+              3,
+              14,
+              17,
+              25,
+              29,
+              31
+            ],
+            "mixed": [
+              2,
+              3,
+              17,
+              20,
+              21,
+              29
+            ],
+            "model": [
+              1,
+              2,
+              3,
+              5,
+              9,
+              20
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.20526121971157066,
+              0.22018935165587797,
+              0.25712878734030314,
+              0.1654232095183448,
+              0.2047574668158991,
+              0.1262047054987408,
+              0.162573630234385,
+              0.14406843251120008,
+              0.21217331101857675,
+              0.1886618636715303,
+              0.09552184274487746,
+              0.1287316837515006,
+              0.1712625982707058,
+              0.12979294488605603,
+              0.12076653506195814,
+              0.1496490063999363,
+              0.19947384933693377,
+              0.1377398345712916,
+              0.14915167724659759,
+              0.22226034069676343,
+              0.19853101575630755,
+              0.1764563219586641,
+              0.08131006895040917,
+              0.175903942336113,
+              0.1462282079272018,
+              0.12300644300868452,
+              0.18880788233961646,
+              0.14195292391384837,
+              0.1686606313601325,
+              0.15476330457573967,
+              0.13908173590008366,
+              0.10428199906122511,
+              0.19874734797785357,
+              0.12093149102323517,
+              0.09161421150910866,
+              0.11672151254638923,
+              0.1546096922697106,
+              0.12759897664262815
+            ],
+            "raw": [
+              0.21214938941295367,
+              0.22707752135726098,
+              0.26401695704168615,
+              0.1723113792197278,
+              0.2116456365172821,
+              0.1330928752001238,
+              0.16946179993576801,
+              0.15095660221258309,
+              0.21906148071995976,
+              0.1955500333729133,
+              0.10241001244626047,
+              0.1356198534528836,
+              0.1781507679720888,
+              0.13668111458743903,
+              0.12765470476334115,
+              0.15653717610131931,
+              0.20636201903831677,
+              0.1446280042726746,
+              0.1560398469479806,
+              0.22914851039814643,
+              0.20541918545769056,
+              0.1833444916600471,
+              0.08819823865179217,
+              0.182792112037496,
+              0.1531163776285848,
+              0.12989461271006753,
+              0.19569605204099946,
+              0.14884109361523137,
+              0.17554880106151552,
+              0.16165147427712268,
+              0.14596990560146667,
+              0.11117016876260812,
+              0.20563551767923657,
+              0.12781966072461817,
+              0.09850238121049167,
+              0.12360968224777223,
+              0.16149786197109361,
+              0.13448714634401115
+            ]
+          }
+        },
+        "area2": {
+          "picks": {
+            "historical_frequency": [
+              2
+            ],
+            "mixed": [
+              2
+            ],
+            "model": [
+              7
+            ]
+          },
+          "scores": {
+            "adjusted": [
+              0.11090790467057113,
+              0.12984038929686728,
+              0.14054095322482682,
+              0.07755410739049909,
+              0.13095465844999907,
+              0.10847796959964365,
+              0.17874887653947058,
+              0.12297514082812244
+            ],
+            "raw": [
+              0.1325665712300215,
+              0.15149905585631765,
+              0.1621996197842772,
+              0.09921277394994944,
+              0.15261332500944944,
+              0.13013663615909402,
+              0.20040754309892095,
+              0.1446338073875728
+            ]
+          }
+        }
+      },
+      "code_sha256": "a09bb9f01e31b882c01748fcb350a56c1f4cc0de334b639a56bb9f85b9cf7d0c",
+      "cutoff_draw_id": "2026-12-28",
+      "definition": {
+        "features": {
+          "ewm_halflives": [
+            5,
+            10,
+            20,
+            50
+          ],
+          "feature_sets": {
+            "frequency": [
+              "frequency"
+            ],
+            "frequency_gap": [
+              "frequency",
+              "gap"
+            ],
+            "full": [
+              "frequency",
+              "gap",
+              "context",
+              "cooccurrence"
+            ],
+            "temporal_context": [
+              "frequency",
+              "context"
+            ]
+          },
+          "rolling_windows": [
+            3,
+            5,
+            10,
+            20,
+            50,
+            100,
+            200
+          ],
+          "schema_version": "1.0.0",
+          "version": "v1"
+        },
+        "protocol": {
+          "features": "configs/features/v1.json",
+          "projection": "capped-simplex",
+          "protocol_id": "rolling-v2",
+          "rank_weights": [
+            0.5,
+            0.5
+          ],
+          "report_years": 1,
+          "selection": "configs/experiments/selection-v1.json",
+          "training_years": 8
+        },
+        "selection": {
+          "areas": {
+            "area1": {
+              "config_id": "rf-leaf10",
+              "feature_set": "frequency_gap",
+              "model": "random_forest",
+              "parameters": {
+                "config_id": "rf-leaf10",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 10,
+                "n_estimators": 100
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            },
+            "area2": {
+              "config_id": "rf-leaf10",
+              "feature_set": "full",
+              "model": "random_forest",
+              "parameters": {
+                "config_id": "rf-leaf10",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "min_samples_leaf": 10,
+                "n_estimators": 100
+              },
+              "seeds": [
+                17,
+                42,
+                2026
+              ]
+            }
+          },
+          "bootstrap_resamples": 10000,
+          "bootstrap_seed": 2026,
+          "development_artifact": "artifacts/experiments/development-v1.json",
+          "development_artifact_sha256": "aabbe6361a8327f3cbe4564a8dd4f9bde59b88b0721f2bbe2ed35e1575aa448e",
+          "holdout_start": "2024-01-01",
+          "schema_version": "1.0.0",
+          "selection_id": "selection-v1",
+          "selection_metric": "mean_cv_average_hits"
+        }
+      },
+      "environment": {
+        "lightgbm": "4.7.0",
+        "numpy": "2.6.0",
+        "pandas": "2.3.3",
+        "python": "3.12.16",
+        "scikit-learn": "1.10.0"
+      },
+      "feature_config_sha256": "a36bba6cde47da3614aa68ca54759c2bca7c9ccbd35da0ec5a2f718bfb6d4c82",
+      "generated_at": "2026-12-29T16:25:59.519979+08:00",
+      "git_commit": "40bb8525832b7c925d10f62f1fbf5907ca86fda1",
+      "input_data_changed": false,
+      "input_sha256": "70f8d3d64c13d1b6b70661262dbe758c9869c1f20ccd451f2a61de492abd89db",
+      "kind": "forward",
+      "protocol_sha256": "b394e912e4343e71b82e51c2cf2836419000f052e4faf93d4d054d975892994f",
+      "selection_sha256": "6c18d24cc39c09ee6527548290e62afc36bc04b11e5eab45f684a50530f7caaa",
+      "status": "pending",
+      "target": "2026-12-31",
+      "train_count": 834,
+      "train_first": "2018-12-31",
+      "train_last": "2026-12-28",
+      "version": "rolling-v2"
     }
   ],
   "kind": "forward",
   "last_publication": {
-    "generated_at": "2026-12-25T15:44:27.845116+08:00",
+    "generated_at": "2026-12-29T16:26:08.199145+08:00",
     "methods": {
       "area1": "forward-v1/model",
       "area2": "forward-v1/model"
     },
     "picks": {
       "area1": [
+        1,
         5,
-        8,
         9,
         13,
-        19,
-        28
+        16,
+        20
       ],
       "area2": [
-        7
+        8
       ]
     },
-    "target": "2026-12-28"
+    "target": "2026-12-31"
   },
   "missed": [
     {
