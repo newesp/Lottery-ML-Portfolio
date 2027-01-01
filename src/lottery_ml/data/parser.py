@@ -42,6 +42,14 @@ class SourceCorrection:
 class ParsedYear:
     draws: tuple[DrawRecord, ...]
     corrections_applied: tuple[str, ...]
+    placeholder_dates: tuple[date, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class _ParsedRow:
+    draw_date: date
+    draw: DrawRecord | None
+    correction_id: str | None
 
 
 def parse_year_page(html: bytes, expected_year: int) -> list[DrawRecord]:
@@ -63,16 +71,28 @@ def parse_year_page_report(
         for row in rows[header_index + 1 :]
         if row.select("th,td")
     ]
-    draws = [draw for draw, _ in parsed_rows]
-    if not draws:
+    if not parsed_rows:
         raise ParseError("results table contains no complete draw rows")
 
-    draw_ids = [draw.draw_id for draw in draws]
-    if len(set(draw_ids)) != len(draw_ids):
+    all_dates = [parsed.draw_date for parsed in parsed_rows]
+    if len(set(all_dates)) != len(all_dates):
         raise ParseError("results table contains duplicate draw dates")
+
+    draws = [parsed.draw for parsed in parsed_rows if parsed.draw is not None]
+    placeholder_dates = [parsed.draw_date for parsed in parsed_rows if parsed.draw is None]
+    if draws and placeholder_dates:
+        latest_draw_date = max(draw.draw_date for draw in draws)
+        if any(placeholder_date <= latest_draw_date for placeholder_date in placeholder_dates):
+            raise ParseError(
+                "results table contains unplayed placeholder row before a completed draw"
+            )
+
     ordered_draws = tuple(sorted(draws, key=lambda draw: draw.draw_date))
-    applied = tuple(sorted(item for _, item in parsed_rows if item is not None))
-    return ParsedYear(ordered_draws, applied)
+    ordered_placeholders = tuple(sorted(placeholder_dates))
+    applied = tuple(
+        sorted(parsed.correction_id for parsed in parsed_rows if parsed.correction_id is not None)
+    )
+    return ParsedYear(ordered_draws, applied, ordered_placeholders)
 
 
 def _find_results_table(soup: BeautifulSoup) -> tuple[Tag, Tag, dict[str, int]]:
@@ -90,7 +110,7 @@ def _parse_row(
     columns: dict[str, int],
     expected_year: int,
     source_corrections: Sequence[SourceCorrection],
-) -> tuple[DrawRecord, str | None]:
+) -> _ParsedRow:
     cells = row.select("th,td")
     required_index = max(columns[header] for header in REQUIRED_HEADERS)
     if len(cells) <= required_index:
@@ -112,14 +132,21 @@ def _parse_row(
 
     try:
         draw_date = date(expected_year, month, day)
-        area1 = tuple(sorted(int(_cell(cells, columns, f"球號{number}")) for number in range(1, 7)))
+        raw_area1 = tuple(int(_cell(cells, columns, f"球號{number}")) for number in range(1, 7))
         raw_area2 = int(_cell(cells, columns, "特號"))
+        if raw_area1 == (0, 0, 0, 0, 0, 0) and raw_area2 == 0:
+            return _ParsedRow(draw_date, None, None)
+        area1 = tuple(sorted(raw_area1))
         area2, correction_id = _apply_area2_correction(
             draw_date.isoformat(),
             raw_area2,
             source_corrections,
         )
-        return DrawRecord(draw_date.isoformat(), draw_date, area1, area2), correction_id
+        return _ParsedRow(
+            draw_date,
+            DrawRecord(draw_date.isoformat(), draw_date, area1, area2),
+            correction_id,
+        )
     except ValueError as error:
         raise ParseError(f"invalid values in draw row for {date_text}: {error}") from error
 

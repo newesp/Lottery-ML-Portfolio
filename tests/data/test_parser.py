@@ -86,3 +86,101 @@ def test_parse_year_page_applies_exact_versioned_source_correction() -> None:
 
     assert report.draws[0].area2 == 8
     assert report.corrections_applied == ("nfd-2025-10-09-area2",)
+
+
+def _nfd_page(rows: list[tuple[str, ...]]) -> bytes:
+    header = (
+        "<tr><td>年份</td><td>日期</td><td>期數</td>"
+        "<td>球號 1</td><td>球號 2</td><td>球號 3</td>"
+        "<td>球號 4</td><td>球號 5</td><td>球號 6</td>"
+        "<td>特號</td><td>總期數</td></tr>"
+    )
+    body = "".join(
+        "<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>"
+        for row in rows
+    )
+    html = (
+        '<html><head><meta http-equiv="Content-Type" content="text/html; charset=big5"></head>'
+        f"<body><table>{header}{body}</table></body></html>"
+    )
+    return html.encode("big5")
+
+
+def test_parse_year_page_accepts_only_unplayed_placeholder_rows() -> None:
+    html = _nfd_page(
+        [
+            ("2027", "01/<br>04", "1", "00", "00", "00", "00", "00", "00", "00", "0000"),
+            ("2027", "01/<br>07", "2", "00", "00", "00", "00", "00", "00", "00", "0000"),
+        ]
+    )
+
+    assert parse_year_page(html, expected_year=2027) == []
+
+
+def test_parse_year_page_skips_trailing_unplayed_placeholder_row() -> None:
+    html = _nfd_page(
+        [
+            ("2027", "01/<br>04", "1", "03", "08", "15", "22", "31", "38", "05", "1977"),
+            ("2027", "01/<br>07", "2", "00", "00", "00", "00", "00", "00", "00", "0000"),
+        ]
+    )
+
+    draws = parse_year_page(html, expected_year=2027)
+
+    assert [draw.draw_id for draw in draws] == ["2027-01-04"]
+
+
+def test_parse_year_page_rejects_placeholder_before_completed_draw() -> None:
+    html = _nfd_page(
+        [
+            ("2027", "01/<br>04", "1", "00", "00", "00", "00", "00", "00", "00", "0000"),
+            ("2027", "01/<br>07", "2", "03", "08", "15", "22", "31", "38", "05", "1978"),
+        ]
+    )
+
+    with pytest.raises(ParseError, match="placeholder"):
+        parse_year_page(html, expected_year=2027)
+
+
+@pytest.mark.parametrize(
+    "balls",
+    [
+        ("00", "08", "15", "22", "31", "38", "05"),
+        ("00", "00", "00", "00", "00", "00", "05"),
+        ("03", "08", "15", "22", "31", "38", "00"),
+    ],
+)
+def test_parse_year_page_rejects_partially_zero_row(balls: tuple[str, ...]) -> None:
+    html = _nfd_page([("2027", "01/<br>04", "1", *balls, "0000")])
+
+    with pytest.raises(ParseError, match="invalid values"):
+        parse_year_page(html, expected_year=2027)
+
+
+def test_parse_year_page_rejects_header_only_table() -> None:
+    html = _nfd_page([])
+
+    with pytest.raises(ParseError, match="no complete draw rows"):
+        parse_year_page(html, expected_year=2027)
+
+
+@pytest.mark.parametrize(
+    "rows",
+    [
+        [
+            ("2027", "01/<br>04", "1", "00", "00", "00", "00", "00", "00", "00", "0000"),
+            ("2027", "01/<br>04", "2", "00", "00", "00", "00", "00", "00", "00", "0000"),
+        ],
+        [
+            ("2027", "01/<br>04", "1", "03", "08", "15", "22", "31", "38", "05", "1977"),
+            ("2027", "01/<br>04", "2", "00", "00", "00", "00", "00", "00", "00", "0000"),
+        ],
+    ],
+)
+def test_parse_year_page_rejects_duplicate_dates_with_placeholders(
+    rows: list[tuple[str, ...]],
+) -> None:
+    html = _nfd_page(rows)
+
+    with pytest.raises(ParseError, match="duplicate draw dates"):
+        parse_year_page(html, expected_year=2027)

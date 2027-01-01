@@ -156,6 +156,141 @@ def test_ingest_history_applies_and_reports_source_correction(tmp_path: Path) ->
     assert manifest["corrections_applied"] == ["nfd-2025-10-09-area2"]
 
 
+def _placeholder_year_page(year: int) -> bytes:
+    html = (
+        '<html><head><meta http-equiv="Content-Type" content="text/html; charset=big5"></head>'
+        "<body><table>"
+        "<tr><td>年份</td><td>日期</td><td>期數</td>"
+        "<td>球號 1</td><td>球號 2</td><td>球號 3</td>"
+        "<td>球號 4</td><td>球號 5</td><td>球號 6</td>"
+        "<td>特號</td><td>總期數</td></tr>"
+        f"<tr><td>{year}</td><td>01/<br>04</td><td>1</td>"
+        "<td>00</td><td>00</td><td>00</td><td>00</td><td>00</td><td>00</td>"
+        "<td>00</td><td>0000</td></tr>"
+        f"<tr><td>{year}</td><td>01/<br>07</td><td>2</td>"
+        "<td>00</td><td>00</td><td>00</td><td>00</td><td>00</td><td>00</td>"
+        "<td>00</td><td>0000</td></tr>"
+        "</table></body></html>"
+    )
+    return html.encode("big5")
+
+
+def test_ingest_history_accepts_current_year_with_only_placeholder_rows(
+    tmp_path: Path,
+) -> None:
+    initialize_root(tmp_path)
+    pages = fixture_pages()
+    pages[2027] = _placeholder_year_page(2027)
+
+    result = ingest_history(
+        root=tmp_path,
+        years=[2023, 2026, 2027],
+        client=FixtureClient(pages),
+        fetched_at=datetime(2027, 1, 1, 12, 0, tzinfo=TAIPEI),
+        git_commit="abc123",
+    )
+
+    assert result.status == "published"
+    canonical = json.loads((tmp_path / "data/processed/power-lottery.json").read_bytes())
+    assert len(canonical["draws"]) == 8
+    assert canonical["draws"][-1]["draw_id"] == "2026-07-13"
+    manifest = json.loads(result.manifest_path.read_bytes())
+    assert manifest["source_urls"] == [
+        YEAR_URL.format(year=2023),
+        YEAR_URL.format(year=2026),
+        YEAR_URL.format(year=2027),
+    ]
+
+
+def test_ingest_history_rejects_past_year_with_only_placeholder_rows(
+    tmp_path: Path,
+) -> None:
+    initialize_root(tmp_path)
+    base_time = datetime(2026, 7, 15, 21, 15, tzinfo=TAIPEI)
+    ingest_history(
+        root=tmp_path,
+        years=[2023, 2026],
+        client=FixtureClient(fixture_pages()),
+        fetched_at=base_time,
+        git_commit="abc123",
+    )
+    before = _tree_state(tmp_path)
+    bad_pages = fixture_pages()
+    bad_pages[2026] = _placeholder_year_page(2026)
+    bad_pages[2027] = _placeholder_year_page(2027)
+
+    with pytest.raises(ParseError, match="past year 2026"):
+        ingest_history(
+            root=tmp_path,
+            years=[2023, 2026, 2027],
+            client=FixtureClient(bad_pages),
+            fetched_at=datetime(2027, 1, 1, 12, 0, tzinfo=TAIPEI),
+            git_commit="def456",
+        )
+
+    assert _tree_state(tmp_path) == before
+
+
+def test_ingest_history_rejects_cross_year_placeholder_before_later_completed_draw(
+    tmp_path: Path,
+) -> None:
+    initialize_root(tmp_path)
+    past_with_trailing_placeholder = (
+        '<html><head><meta http-equiv="Content-Type" content="text/html; charset=big5"></head>'
+        "<body><table>"
+        "<tr><td>年份</td><td>日期</td><td>期數</td>"
+        "<td>球號 1</td><td>球號 2</td><td>球號 3</td>"
+        "<td>球號 4</td><td>球號 5</td><td>球號 6</td>"
+        "<td>特號</td><td>總期數</td></tr>"
+        "<tr><td>2023</td><td>01/<br>02</td><td>1</td>"
+        "<td>03</td><td>04</td><td>05</td><td>27</td><td>28</td><td>35</td>"
+        "<td>08</td><td>1560</td></tr>"
+        "<tr><td>2023</td><td>12/<br>28</td><td>104</td>"
+        "<td>00</td><td>00</td><td>00</td><td>00</td><td>00</td><td>00</td>"
+        "<td>00</td><td>0000</td></tr>"
+        "</table></body></html>"
+    ).encode("big5")
+    pages = fixture_pages()
+    pages[2023] = past_with_trailing_placeholder
+    before = _tree_state(tmp_path)
+
+    with pytest.raises(ParseError, match="placeholder"):
+        ingest_history(
+            root=tmp_path,
+            years=[2023, 2026],
+            client=FixtureClient(pages),
+            fetched_at=datetime(2027, 1, 1, 12, 0, tzinfo=TAIPEI),
+            git_commit="def456",
+        )
+
+    assert _tree_state(tmp_path) == before
+
+
+def test_ingest_history_returns_unchanged_with_all_placeholder_current_year(
+    tmp_path: Path,
+) -> None:
+    initialize_root(tmp_path)
+    ingest_history(
+        root=tmp_path,
+        years=[2023, 2026],
+        client=FixtureClient(fixture_pages()),
+        fetched_at=datetime(2026, 12, 29, 12, 0, tzinfo=TAIPEI),
+        git_commit="abc123",
+    )
+    pages = fixture_pages()
+    pages[2027] = _placeholder_year_page(2027)
+
+    result = ingest_history(
+        root=tmp_path,
+        years=[2023, 2026, 2027],
+        client=FixtureClient(pages),
+        fetched_at=datetime(2027, 1, 1, 12, 0, tzinfo=TAIPEI),
+        git_commit="def456",
+    )
+
+    assert result.status == "unchanged"
+
+
 def _tree_state(root: Path) -> dict[str, bytes | None]:
     return {
         path.relative_to(root).as_posix(): path.read_bytes() if path.is_file() else None

@@ -8,7 +8,7 @@ from typing import Protocol, cast
 
 from lottery_ml.data.contracts import DrawRecord
 from lottery_ml.data.fetch import YEAR_URL
-from lottery_ml.data.parser import SourceCorrection, parse_year_page_report
+from lottery_ml.data.parser import ParseError, SourceCorrection, parse_year_page_report
 from lottery_ml.data.storage import PublicationResult, publish_verified_dataset
 from lottery_ml.data.validation import Correction, validate_dataset
 
@@ -39,6 +39,7 @@ def ingest_history(
         root / "configs/data/source-corrections.json"
     )
     proposed: list[DrawRecord] = []
+    placeholder_dates: list[date] = []
     source_urls: list[str] = []
     source_corrections_applied: list[str] = []
     for year in ordered_years:
@@ -48,10 +49,21 @@ def ingest_history(
             expected_year=year,
             source_corrections=source_corrections,
         )
+        if not report.draws and year < fetched_at.year:
+            raise ParseError(
+                f"results table for past year {year} contains no complete draw rows"
+            )
         proposed.extend(report.draws)
+        placeholder_dates.extend(report.placeholder_dates)
         source_corrections_applied.extend(report.corrections_applied)
         source_urls.append(YEAR_URL.format(year=year))
     proposed.sort(key=lambda draw: draw.draw_date)
+    if proposed and placeholder_dates:
+        latest_draw_date = proposed[-1].draw_date
+        if any(placeholder_date <= latest_draw_date for placeholder_date in placeholder_dates):
+            raise ParseError(
+                "results table contains unplayed placeholder row before a completed draw"
+            )
     _validate_source_correction_usage(source_corrections, source_corrections_applied)
 
     previous = load_canonical(root / "data/processed/power-lottery.json")
