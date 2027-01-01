@@ -1,0 +1,35 @@
+{
+  "corrections_applied": [
+    "nfd-2025-10-09-area2"
+  ],
+  "date_max": "2026-12-31",
+  "date_min": "2008-01-24",
+  "draw_count": 1976,
+  "fetched_at": "2027-01-01T20:02:12.055302+08:00",
+  "git_commit": "3b634132376537857e8f5540fcf1581c1dcbdd33",
+  "schema_version": "1.0.0",
+  "sha256": "add9921f3beee5c31a2fcc5753a9a69d569d33a2fbcca7a63ae92f5571c81307",
+  "source_urls": [
+    "https://www.nfd.com.tw/lottery/power-38/2008.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2009.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2010.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2011.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2012.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2013.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2014.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2015.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2016.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2017.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2018.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2019.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2020.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2021.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2022.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2023.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2024.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2025.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2026.htm",
+    "https://www.nfd.com.tw/lottery/power-38/2027.htm"
+  ],
+  "validation_status": "verified"
+}

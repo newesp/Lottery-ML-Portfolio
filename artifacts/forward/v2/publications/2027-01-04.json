@@ -1,0 +1,21 @@
+{
+  "generated_at": "2027-01-01T20:04:04.925055+08:00",
+  "methods": {
+    "area1": "forward-v1/model",
+    "area2": "forward-v1/model"
+  },
+  "picks": {
+    "area1": [
+      8,
+      9,
+      10,
+      13,
+      21,
+      32
+    ],
+    "area2": [
+      8
+    ]
+  },
+  "target": "2027-01-04"
+}
