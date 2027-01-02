@@ -122,3 +122,33 @@
   - **第二區**：`screening` `0.135`（對 `v1/model` `+0.038`）、`recent` `0.192`（對 `v1/model` `+0.096`）、`combined` `0.163`（對 `v1/model` `+0.067`，95% 區間 `[0.000, +0.144]`，Bonferroni 區間 `[-0.029, +0.173]`；對 `v2/hf` `0.000`）。
 - **Brier 表現（兩區皆未通過門檻）**：因未更換模型與均勻收縮，`adjusted` Brier 與 `rolling-v2` 完全相同：第一區 `screening` `0.13410`、`recent` `0.13495`、`combined` `0.13452`（距均勻基準 `+0.00156 > 0.0005`；Bonferroni 對 `v1/raw` `[-0.00098, +0.00089]`、對 `v2/adjusted` `[0.00000, 0.00000]`）；第二區 `screening` `0.11150`、`recent` `0.11292`、`combined` `0.11221`（距均勻基準 `+0.00284 > 0.0005`；Bonferroni 對 `v1/raw` `[-0.00173, +0.00087]`、對 `v2/adjusted` `[0.00000, 0.00000]`）。
 - **淘汰原因與處置結果**：`qualified = false`。即使將模型權重降至 20%，未剪枝隨機森林的排序仍無法在 `screening` 擊敗純八年歷史頻率，未能產生任何超越 `rolling-v2/historical_frequency` 的選號增益，且機率校準無改善。已刪除 `configs/experiments/rolling-rank-freq80.json` 與 `artifacts/research/rolling-rank-freq80.json`，並保留 [trials.jsonl](../artifacts/research/trials.jsonl) 第 8 筆紀錄。
+
+## 2027-01-02　第五輪探索（試驗 #9～#10）：時序情境特徵與十二年視窗皆通過機率門檻（待審查）
+
+基準缺口來自 [walk-forward-v2.json](../artifacts/experiments/walk-forward-v2.json)（截至 `2026-12-31` 共 105 期）：`rolling-v2/adjusted` 的 Brier score 在第一區為 `0.13451`、第二區為 `0.11226`，相較均勻基準 `0.13296`／`0.10938` 仍分別高出 `+0.00155` 與 `+0.00289`；命中數方面，`rolling-v2/historical_frequency`（第一區 `1.057` 顆、第二區 `0.162`）領先全期 `forward-v1/historical_frequency`（`1.000`／`0.162`）與現役 `forward-v1/model`（`0.857`／`0.105`）。前八次試驗均未測試 `temporal_context` 特徵集，也未測試介於八年與全期之間的十二年滾動視窗；本輪針對這兩個尚未覆蓋的軸向各做單一變數驗證。
+
+本次驗證窗口均為 `as_of=2027-01-02`、`eval_start=2026-01-02`、`recent_start=2026-07-06`（`data_through=2026-12-31`），共 104 期（`screening` 52 期、`recent` 52 期，`skipped=0`）。
+
+### 試驗 #9：`rolling-logreg-context`（通過，因 `parallel_protocols` 已滿 3 個註記待審查）
+
+- **假設與改動**：以試驗 #6（`rolling-logreg-all`）為對照基準，維持全期視窗 `"all"`、強 L2 `logistic_regression`（`C=0.01`）、`lifetime_rate`、`rank_weights = [0.5, 0.5]` 與均勻收縮（`area1=0.85`、`area2=0.90`），單一變數將第一、二區特徵集由 `frequency_gap`／`frequency` 全面改為 `temporal_context`（[selection-logreg-context.json](../configs/experiments/selection-logreg-context.json)、[rolling-logreg-context.json](../configs/experiments/rolling-logreg-context.json)），檢驗加入日曆週期、上期統計與近期冷熱指標能否改善線性排序命中數或機率校準。
+- **速度與多重檢定**：單期未快取平均耗時 `1.56` 秒（`<= 45s`）；累積試驗數 `9`，`bonferroni_alpha = 0.00556`。
+- **Brier 表現（兩區皆由 `rolling-logreg-context/raw` 勝出並通過門檻）**：
+  - **第一區**：`screening` `0.13291`（比 `v1/raw` 降 `0.00169`、比 `v2/adjusted` 降 `0.00112`）、`recent` `0.13314`（比 `v1/raw` 降 `0.00140`、比 `v2/adjusted` 降 `0.00179`）、`combined` `0.13302`（距均勻基準 `+0.00006 <= 0.0005`）。Bonferroni 區間（`alpha = 0.00556`）：對 `v1/raw` 為 `[+0.00039, +0.00271]`、對 `v2/adjusted` 為 `[+0.00031, +0.00256]`，下界皆大於 `0`。
+  - **第二區**：`screening` `0.10899`（比 `v1/raw` 降 `0.00197`、比 `v2/adjusted` 降 `0.00203`）、`recent` `0.10992`（比 `v1/raw` 降 `0.00242`、比 `v2/adjusted` 降 `0.00338`）、`combined` `0.10945`（距均勻基準 `+0.00008 <= 0.0005`）。Bonferroni 區間（`alpha = 0.00556`）：對 `v1/raw` 為 `[+0.00057, +0.00391]`、對 `v2/adjusted` 為 `[+0.00070, +0.00453]`，下界皆大於 `0`。
+- **命中數表現（兩區皆未通過門檻）**：加入 `temporal_context` 後，線性模型與混合排序在 `screening` 皆未勝過純全期歷史頻率，兩區均由 `historical_frequency` 出線：
+  - **第一區**：`screening` `1.173`（對 `v1/model` `+0.250`、對 `v2/hf` `+0.038`）、`recent` `0.827`（對 `v1/model` `+0.019`、對 `v2/hf` `-0.154`）、`combined` `1.000`（對 `v1/model` `+0.135`，95% 區間 `[-0.087, +0.365]`，Bonferroni 區間 `[-0.192, +0.452]`；對 `v2/hf` `-0.058`，95% 區間 `[-0.240, +0.135]`）。
+  - **第二區**：`screening` `0.135`（對 `v1/model` `+0.038`、對 `v2/hf` `0.000`）、`recent` `0.192`（對 `v1/model` `+0.077`、對 `v2/hf` `0.000`）、`combined` `0.163`（對 `v1/model` `+0.058`，95% 區間 `[-0.019, +0.135]`，Bonferroni 區間 `[-0.048, +0.163]`；對 `v2/hf` `0.000`）。
+- **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.00556` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-logreg-context.json)。因 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols` 已滿 3 個，維持 `forward-methods.json`（含 `published`）不變並**註記待審查**。需留意加入 19 項情境特徵後，兩區 `raw` 在 `screening` 略低於均勻基準（`0.13291`／`0.10899`），但 `recent` 漂移幅度反而略大於不含情境特徵的 `rolling-logreg-all`（第一區 `0.13314` 對 `0.13301`，第二區 `0.10992` 對 `0.10972`），顯示額外情境特徵未帶來跨期穩定增益。
+
+### 試驗 #10：`rolling-window12y`（通過，因 `parallel_protocols` 已滿 3 個註記待審查）
+
+- **假設與改動**：沿用試驗 #1 與 #6 的 [selection-logreg-shrink.json](../configs/experiments/selection-logreg-shrink.json)（強 L2 `logistic_regression`，`C=0.01`）、`lifetime_rate`、`rank_weights = [0.5, 0.5]` 與均勻收縮（`area1=0.85`、`area2=0.90`），單一變數將 `training_years` 設為介於八年與全期之間的 `12` 年（約 1,250 期，[rolling-window12y.json](../configs/experiments/rolling-window12y.json)），檢驗中長滾動視窗能否兼顧第一、二區命中表現與低誤差 Brier 校準。
+- **速度與多重檢定**：單期未快取平均耗時 `13.89` 秒（`<= 45s`）；累積試驗數 `10`，`bonferroni_alpha = 0.005`。
+- **Brier 表現（兩區皆於最嚴格 `alpha = 0.005` 下通過門檻）**：
+  - **第一區**（選出 `rolling-window12y/adjusted`）：`screening` `0.13296`（比 `v1/raw` 降 `0.00164`、比 `v2/adjusted` 降 `0.00106`）、`recent` `0.13298`（比 `v1/raw` 降 `0.00157`、比 `v2/adjusted` 降 `0.00196`）、`combined` `0.13297`（距均勻基準 `+0.000006 <= 0.0005`）。Bonferroni 區間（`alpha = 0.005`）：對 `v1/raw` 為 `[+0.00045, +0.00281]`、對 `v2/adjusted` 為 `[+0.00034, +0.00266]`，下界皆大於 `0`。
+  - **第二區**（選出 `rolling-window12y/raw`）：`screening` `0.10931`（比 `v1/raw` 降 `0.00165`、比 `v2/adjusted` 降 `0.00171`）、`recent` `0.10948`（比 `v1/raw` 降 `0.00287`、比 `v2/adjusted` 降 `0.00383`）、`combined` `0.10939`（距均勻基準 `+0.000016 <= 0.0005`，後半段漂移明顯小於全期版 `rolling-logreg-all` 的 `0.10972` 與情境版 #9 的 `0.10992`）。Bonferroni 區間（`alpha = 0.005`）：對 `v1/raw` 為 `[+0.00052, +0.00403]`、對 `v2/adjusted` 為 `[+0.00080, +0.00464]`，下界皆大於 `0`。
+- **命中數表現（兩區皆未通過門檻）**：兩區皆由十二年 `historical_frequency` 出線：
+  - **第一區**：`screening` `1.231`（對 `v1/model` `+0.308`、對 `v2/hf` `+0.096`），但 `recent` 掉回 `0.865`（對 `v1/model` `+0.058`、對 `v2/hf` `-0.115`），`combined` `1.048`（對 `v1/model` `+0.183`，95% 區間 `[-0.029, +0.404]`，Bonferroni 區間 `[-0.125, +0.510]`；對 `v2/hf` `-0.010`，95% 區間 `[-0.173, +0.154]`），介於八年（`1.058`）與全期（`1.000`）之間，未跨過統計門檻。
+  - **第二區**：`screening` `0.135`（對 `v1/model` `+0.038`、對 `v2/hf` `0.000`）、`recent` `0.192`（對 `v1/model` `+0.077`、對 `v2/hf` `0.000`）、`combined` `0.163`（對 `v1/model` `+0.058`，95% 區間 `[-0.019, +0.135]`，Bonferroni 區間 `[-0.048, +0.163]`；對 `v2/hf` `0.000`），與八年、全期頻率完全同分。
+- **處置結果**：`qualified = true`（兩區 Brier 門檻於 `alpha = 0.005` 下皆通過），保留設定檔與 [評估報告](../artifacts/research/rolling-window12y.json)。因 [forward-methods.json](../configs/experiments/forward-methods.json) 的 `parallel_protocols` 已滿 3 個，維持 `forward-methods.json`（含 `published`）不變並**註記待審查**。與同模型八年版（`rolling-logreg-shrink`，`7.84` 秒／期）及全期版（`rolling-logreg-all`，`0.91` 秒／期）對照，十二年版在兩區 Brier 前後半段漂移最平穩（第一區 `0.13296`／`0.13298`、第二區 `0.10931`／`0.10948`），但單期計算成本較高（`13.89` 秒／期），後續替換平行名單時可與全期版一併權衡校準穩定度與運算耗時。

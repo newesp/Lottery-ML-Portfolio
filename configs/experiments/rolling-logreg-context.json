@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-logreg-context",
+  "hypothesis": "Switching feature_set from frequency_gap/frequency to temporal_context for both area1 and area2 while keeping full-history training_years=all, L2 logistic_regression (C=0.01), lifetime_rate, rank_weights=[0.5, 0.5], and uniform shrinkage (area1=0.85, area2=0.90) tests whether calendar and recent-draw context features improve area1/area2 hit rankings or Brier calibration across screening and recent splits relative to forward-v1, rolling-v2, and rolling-logreg-all.",
+  "training_years": "all",
+  "report_years": 1,
+  "selection": "configs/experiments/selection-logreg-context.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": {
+    "area1": 0.85,
+    "area2": 0.9
+  }
+}

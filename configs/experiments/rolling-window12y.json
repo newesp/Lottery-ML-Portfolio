@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "protocol_id": "rolling-window12y",
+  "hypothesis": "Setting training_years to 12 (~1,250 draws) between the tested 8-year and all-history horizons while keeping selection-logreg-shrink (L2 logistic_regression C=0.01), lifetime_rate, rank_weights=[0.5, 0.5], and uniform shrinkage (area1=0.85, area2=0.90) tests whether an intermediate-long horizon improves area1/area2 hit counts over forward-v1/model and rolling-v2/historical_frequency while matching or beating 8-year and all-history Brier calibration across screening and recent splits.",
+  "training_years": 12,
+  "report_years": 1,
+  "selection": "configs/experiments/selection-logreg-shrink.json",
+  "features": "configs/features/v1.json",
+  "rank_weights": [0.5, 0.5],
+  "frequency_source": "lifetime_rate",
+  "projection": "capped-simplex",
+  "shrinkage_alpha": {
+    "area1": 0.85,
+    "area2": 0.9
+  }
+}
